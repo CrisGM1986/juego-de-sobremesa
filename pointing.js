@@ -161,9 +161,10 @@ pida otra ronda de este juego justo cuando todos se están poniendo el abrigo`.s
 
 let pointingTimer
 function pointingSetup(){
+ visit('setup')
  const team=db.pointingTeam??=[]
  show('¿Quién es más probable que…?', '<p>Leed la pregunta y, a la de tres, señalad todos a la vez. Cada dedo cuenta como un voto.</p>'+
- entry('Nombre o apodo')+'<section><h2>En la mesa · '+team.length+'</h2>'+
+ (db.pointing && db.pointing.phase!=='end'?button('Continuar partida','pointing()','mint'):'')+entry('Nombre o apodo')+'<section><h2>En la mesa · '+team.length+'</h2>'+
  db.players.map((n,p)=>`<label><input type="checkbox" ${team.includes(p)?'checked':''} onchange="pointingSelect(${p},this.checked)"> ${esc(n)}</label>`).join('')+
  (team.length<2?'Elegid al menos dos personas.':button('Empezar partida','pointingStart()','gold'))+'</section>')
  bind(db.players,()=>pointingSelect(db.players.length-1,true))
@@ -196,6 +197,7 @@ function pointingDraw(){
 function pointingCount(){
  const g=db.pointing
  if(!['ask','vote'].includes(g.phase))return
+ visit('vote',g.question)
  g.phase='count'
  let n=1
  function tick(){
@@ -264,6 +266,7 @@ function pointing(){
  const g=db.pointing
  if(!g)return pointingSetup()
  if(g.phase==='count')g.phase='ask'
+ visit(g.phase==='vote'||g.phase==='result'?'vote':'point',g.question)
  if(g.phase==='end')return show('Resultado final',pointingBoard(g)+button('Nueva partida','pointingSetup()','gold')+button('Inicio','home()'))
  const end=button('Terminar partida','pointingEnd()')
  const prompt=pointingPrompt(g)

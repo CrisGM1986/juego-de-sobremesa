@@ -149,9 +149,11 @@ function summitRound(level,previous=[]){
  save()
  summit()
 }
-function summit(){
+function summit(intro=false){
  const game=db.summit
+ visit(!game||intro?'summitIntro':'summit')
  const rules='<section><h2>Un equipo, una respuesta</h2><p>Leed la pregunta en voz alta y debatid sin prisas. Tocad la opción que acordéis entre todos.</p><p>Acertad al menos 3 de 5 para subir. Si os quedáis cortos, repetís solo ese nivel con otras preguntas. Al empezar otra partida, no se repiten las de la anterior.</p></section>'
+ if(intro&&game)return show('A la cima',rules+button('Continuar partida','summit()','gold'))
  if(!game)return show('A la cima',rules+button('Empezar · Nivel 1 de 5','summitRound(0)','gold'))
  const {level,picks,orders,index,answers}=game
  const hits=answers.filter(a=>a===2).length
