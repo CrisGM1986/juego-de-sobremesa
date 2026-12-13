@@ -1,0 +1,45 @@
+const fs=require('fs'),assert=require('node:assert/strict')
+const view={},window={},location={protocol:'file:'},scrollTo=()=>{}
+const localStorage={getItem(){return this.value},setItem(k,v){this.value=v}}
+let alerts=0
+const alert=()=>alerts++,confirm=()=>true
+function form(names){return {preventDefault(){},target:{querySelectorAll:()=>names.map(value=>({value}))}}}
+eval(['summit.js','pointing.js','logic.js','app.js'].map(x=>fs.readFileSync(x,'utf8')).join('\n')+`
+assert(view.innerHTML.includes('Lógica por turnos'))
+assert.equal(new Set(logicBank.flat().map(q=>q[0])).size,80)
+assert(logicBank.every(deck=>deck.length===16&&deck.every(q=>q.length===5&&new Set(q.slice(1,4)).size===3)))
+logicStart(form(['Ana',' ana ']))
+assert.equal(alerts,1)
+for(let n=2;n<=8;n++){
+ delete db.logic
+ const names=Array.from({length:n},(_,i)=>'Nombre '+i)
+ logicPlay()
+ for(let run=0;run<3;run++){
+  const prev=db.logic
+  logicStart(form(names))
+  if(!prev)assert.deepEqual(db.logic.rounds[0].slice(0,3),[0,1,2].slice(0,n))
+  db.logic.rounds.forEach((ids,l)=>{
+   assert.equal(new Set(ids).size,n)
+   if(prev)assert(!ids.some(id=>prev.rounds[l].includes(id)))
+  })
+  for(let t=0;t<n*5;t++){
+   assert(view.innerHTML.includes('Turno de '+names[t%n]))
+   logicNext()
+   assert.equal(db.logic.turn,t)
+   logicAnswer(run===0&&t%n===1?2:1)
+   logicAnswer(3)
+   assert.equal(db.logic.answers.length,t+1)
+   const result=view.innerHTML
+   db.logic=JSON.parse(localStorage.getItem('mesa1')).logic
+   logicPlay()
+   assert.equal(view.innerHTML,result)
+   logicNext()
+  }
+  assert(db.logic.done)
+  assert(view.innerHTML.includes('Clasificación final'))
+  assert.equal(view.innerHTML.split('🏆').length-1,run===0?n-1:n)
+  if(run===0)assert(view.innerHTML.includes('✓ 0　✗ 5'))
+ }
+}
+`)
+console.log('21 partidas completas OK')
