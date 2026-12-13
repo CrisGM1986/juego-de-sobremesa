@@ -15,7 +15,11 @@ Tenías tres manzanas y regalaste una. ¿Cuántas te quedan?|2|1|3|Tres menos un
 ¿Cuántos zapatos hay en tres pares?|6|3|9|Cada par tiene dos zapatos.
 ¿Qué número es mayor?|51|15|49|El 51 tiene cinco decenas.
 ¿Cuánto es 9 + 4?|13|12|14|Nueve más uno son diez y quedan tres.
-¿Cuánto es 15 − 6?|9|8|11|Quita primero cinco y después uno.`,
+¿Cuánto es 15 − 6?|9|8|11|Quita primero cinco y después uno.
+Un gallo se sube a un tejado. Si pone un huevo justo en el centro, ¿por qué lado caerá?|Por ninguno|Por el más inclinado|Por donde sople el viento|Los gallos no ponen huevos. Las gallinas sí.
+Estás en una habitación a oscuras con una vela, un farol de aceite y una sola cerilla. ¿Qué enciendes primero?|La cerilla|La vela|El farol|Para prender cualquiera de las otras dos cosas necesitas encender la cerilla.
+Si un bebé nace en Sevilla y un año después se muda a Madrid, ¿dónde le salen los primeros dientes?|En la boca|En Sevilla|En Madrid|Te preguntaban en qué parte del cuerpo salen los dientes. Las ciudades eran la distracción.
+En la mesa hay una vela encendida y tres velas apagadas. Soplas y apagas la única encendida. ¿Cuántas velas quedan en la mesa?|4|3|Ninguna|Has apagado una vela, pero no has quitado ninguna.`,
 `Sumamos tres cada vez. ¿Qué sigue a 2, 5, 8, 11?|14|13|15|Once más tres son catorce.
 Si mañana es sábado, ¿qué día fue ayer?|Jueves|Viernes|Domingo|Hoy es viernes.
 Tengo cuatro monedas de 50 céntimos. ¿Cuánto tengo?|2 €|4 €|1,50 €|Dos monedas hacen un euro.
@@ -31,7 +35,11 @@ Tienes 20 € y compras dos libros de 7 € cada uno. ¿Cuánto queda?|6 €|13 
 Si cuentas hacia atrás de cuatro en cuatro desde 30, ¿qué viene tras 22?|18|20|16|Treinta, veintiséis, veintidós, dieciocho.
 Una foto tiene tres filas de cinco personas distintas. ¿Cuántas personas hay?|15|8|12|Son tres grupos de cinco.
 ¿Cuántos números pares hay del 1 al 10, ambos incluidos?|5|4|6|Son 2, 4, 6, 8 y 10.
-Si hoy es miércoles, ¿qué día será dentro de nueve días?|Viernes|Jueves|Sábado|En siete días será miércoles y dos días después, viernes.`,
+Si hoy es miércoles, ¿qué día será dentro de nueve días?|Viernes|Jueves|Sábado|En siete días será miércoles y dos días después, viernes.
+Un pastor tiene 17 ovejas. Se le escapan todas menos 9. ¿Cuántas le quedan?|9|8|17|Las nueve que no se escaparon siguen con el pastor.
+¿Cuántos animales de cada especie metió Moisés en el arca antes del diluvio?|Ninguno|Dos|Cuatro|El del arca era Noé. La pregunta habla de Moisés.
+Hay seis huevos en una cesta. Coges dos con la mano y te los llevas. ¿Cuántos huevos llevas tú?|2|4|6|Los cuatro que quizá has contado se quedaron en la cesta.
+Una señora pasea sin paraguas bajo un chaparrón. Lleva la cabeza descubierta y no se le moja ni un pelo de la cabeza. ¿Cómo puede ser?|No tiene pelo|Camina muy deprisa|Lleva un gorro impermeable|Puede mojarse la cabeza sin mojarse el pelo si no tiene ninguno.`,
 `Un tren eléctrico va hacia el norte y sopla viento del sur. ¿Hacia dónde va el humo del motor eléctrico?|No produce humo|Al norte|Al sur|El motor eléctrico no quema combustible.
 En un cajón hay calcetines rojos y azules mezclados. ¿Cuántos sacas sin mirar para asegurar dos del mismo color?|3|2|4|Si los dos primeros son distintos, el tercero coincide con uno.
 Dos padres y dos hijos comen una pera cada uno. ¿Cuál es el mínimo de peras?|3|4|2|Abuelo, padre e hijo. El padre también es hijo.
@@ -47,7 +55,11 @@ Una película empieza a las 22:45 y dura 95 minutos. ¿A qué hora termina?|00:2
 ¿Cuántos meses del año tienen al menos 28 días?|12|1|11|Hasta febrero llega al día 28.
 En una caja hay 4 bolas verdes y 6 rojas. ¿Cuántas sacas sin mirar como mínimo para asegurar una roja?|5|7|2|En el peor caso salen primero las cuatro verdes.
 Tres números consecutivos suman 24. ¿Cuál es el mayor?|9|8|10|El central es 24 entre 3. Los números son 7, 8 y 9.
-Si doblas un papel por la mitad tres veces, ¿cuántas capas hay?|8|6|4|Cada doblez duplica las capas. Pasas de 1 a 2, 4 y 8.`,
+Si doblas un papel por la mitad tres veces, ¿cuántas capas hay?|8|6|4|Cada doblez duplica las capas. Pasas de 1 a 2, 4 y 8.
+Un avión hace un aterrizaje de emergencia en plena frontera entre España y Portugal. ¿En qué país hay que enterrar a los supervivientes?|En ninguno|En España|En Portugal|Los supervivientes están vivos. La frontera solo sirve para despistar.
+En una carrera en la que nadie lleva una vuelta de ventaja y todos siguen corriendo, adelantas a la última persona. ¿En qué puesto quedas?|Eso no puede pasar|Penúltimo|Último|Si ibas detrás de esa persona, no podía ser la última.
+En una pecera cerrada hay diez peces. Tres se esconden, dos se duermen y uno muere. Nadie saca nada. ¿Cuántos peces hay dentro?|10|9|4|Se pregunta cuántos hay dentro, no cuántos están vivos o a la vista.
+Entras en una sala con 12 personas. Salen 5 y entran 3. Si tú sigues dentro, ¿cuántas personas hay ahora?|11|10|9|Al entrar tú ya sois 13. Después se van cinco y llegan tres.`,
 `Un caracol sube 3 metros de día y baja 2 de noche. ¿Qué día alcanza la cima de una pared de 10 metros?|El octavo|El décimo|El séptimo|Al empezar el octavo día está a 7 metros. Sube 3 y ya no baja.
 Un grupo de cuatro personas se saluda por parejas una sola vez. ¿Cuántos saludos hay?|6|8|12|La primera saluda a tres, la segunda a dos más y la tercera a una.
 Una planta duplica su superficie cada día. Cubre el estanque el día 30. ¿Cuándo cubría la mitad?|Día 29|Día 15|Día 28|El último día duplica la mitad hasta cubrirlo todo.
@@ -63,7 +75,11 @@ En un corral hay 5 animales entre gallinas y conejos. Suman 14 patas. ¿Cuántos
 ¿Cuántos ceros hay al final del producto 10 × 20 × 50?|4|3|5|Diez por veinte son doscientos y por cincuenta son diez mil.
 Un reloj se atrasa 3 minutos por hora real. Lo pones en hora a las 8:00. ¿Qué marcará a las 13:00?|12:45|12:48|13:15|En cinco horas pierde quince minutos.
 Una escalera tiene un peldaño central con seis por encima y seis por debajo. ¿Cuántos peldaños tiene?|13|12|14|Suma seis, el peldaño central y otros seis.
-Sacas dos cartas distintas numeradas del 1 al 9. Suman 17. ¿Cuál es la menor?|8|7|6|Solo 8 y 9 alcanzan esa suma sin repetir número.`,
+Sacas dos cartas distintas numeradas del 1 al 9. Suman 17. ¿Cuál es la menor?|8|7|6|Solo 8 y 9 alcanzan esa suma sin repetir número.
+¿Cuántas veces puedes restar 10 de 100 si cada vez sigues con el resultado anterior?|Una|Diez|Nueve|Solo la primera vez restas de 100. La segunda ya restas de 90.
+Un vigilante nocturno le dice a su jefa que ha soñado durante su turno que se inundaba el almacén. Ella revisa las tuberías, descubre una fuga y le da las gracias. ¿Qué ha confesado sin querer?|Que se durmió de servicio|Que abrió un grifo|Que rompió una tubería|Para soñar mientras estaba de guardia tuvo que quedarse dormido.
+Una casa de una sola planta tiene las paredes azules, las puertas rojas y el suelo verde. ¿De qué color es la escalera interior que sube al segundo piso?|No hay tal escalera|Azul|Verde|Solo hay una planta. Ninguna escalera interior sube a un segundo piso.
+En un barco hay una escalera de cuerda colgada del costado. Dos peldaños están bajo el agua. La marea sube lo que miden tres peldaños. Si el barco flota libremente, ¿cuántos quedan sumergidos?|2|5|0|El barco y la escalera suben con el agua. La distancia a la superficie no cambia.`,
 `¿Cuántos cuadrados de todos los tamaños hay en una cuadrícula de 3 por 3?|14|13|9|Nueve pequeños, cuatro de 2 por 2 y uno de 3 por 3.
 Una botella llena pesa 900 g y a media capacidad pesa 500 g. ¿Cuánto pesa vacía?|100 g|50 g|200 g|La mitad del contenido pesa 400 g. El contenido entero pesa 800 g.
 Hay tres interruptores independientes con dos posiciones cada uno. ¿Cuántas configuraciones hay con al menos uno encendido?|7|8|6|De las ocho combinaciones posibles quitamos la de todos apagados.
@@ -79,7 +95,11 @@ Una entrada y un refresco cuestan 14 €. La entrada cuesta 8 € más que el re
 Lanzas dos monedas equilibradas e independientes. ¿Qué probabilidad hay de que salga exactamente una cara?|1/2|1/3|1/4|De los cuatro resultados equiprobables sirven cara y cruz, o cruz y cara.
 ¿En cuántas parejas distintas pueden jugar ocho personas si todas juegan con todas una vez?|28|32|56|Cada una tiene siete parejas posibles. Multiplica 8 por 7 y divide entre dos para evitar duplicados.
 Una impresora tarda 12 minutos en terminar un trabajo y otra tarda 6. Si se reparten las páginas sin estorbarse, ¿cuánto tardan juntas a ritmo constante?|4 minutos|3 minutos|9 minutos|En un minuto hacen un doceavo y dos doceavos. Juntas hacen un cuarto.
-¿Cuál es el ángulo menor entre las agujas de un reloj a las 3:30?|75°|90°|105°|La aguja corta está a medio camino entre el 3 y el 4. Faltan dos divisiones y media de 30 grados hasta el 6.`
+¿Cuál es el ángulo menor entre las agujas de un reloj a las 3:30?|75°|90°|105°|La aguja corta está a medio camino entre el 3 y el 4. Faltan dos divisiones y media de 30 grados hasta el 6.
+Dos personas juegan cinco partidas de ajedrez cada una. Las dos ganan las cinco y no hay empates. ¿Cómo es posible?|Jugaban contra otras personas|Se alternaban las piezas blancas|Cada victoria valía dos puntos|En ningún momento se dice que jugaran entre sí.
+Un arqueólogo encuentra una moneda que lleva grabado «Año 50 a. C.». ¿Qué detalle delata que no fue acuñada en ese año?|La forma de escribir la fecha|Que el año sea par|Que la fecha use dos cifras|En aquel momento nadie podía fechar una moneda contando los años que faltaban para el nacimiento de Cristo.
+En una isla hay dos peluquerías. En una, el peluquero luce un corte impecable. En la otra, el peluquero lleva un trasquilón. Solo ellos cortan el pelo y se lo cortan el uno al otro. ¿Quién hizo el corte impecable?|El del trasquilón|El del corte impecable|Un tercer peluquero|Cada uno lleva una muestra del trabajo del otro.
+Son las doce de la noche y está lloviendo en Madrid. En una semana sin cambio de hora, ¿qué probabilidad hay de ver el sol sobre el horizonte de Madrid exactamente 72 horas después?|Ninguna|Depende de las nubes|La misma que a mediodía|Son tres días exactos. Volverá a ser medianoche aunque haya dejado de llover.`
 ].map(rows=>rows.split('\n').map(row=>row.split('|')))
 
 function logicSetup(names=db.logic?.names||['','']){
@@ -107,8 +127,12 @@ function logicStart(e){
  for(const name of names)if(!db.players.some(n=>key(n)===key(name)))db.players.push(name)
  const rounds=logicBank.map((deck,l)=>{
   const available=deck.map((_,i)=>i).filter(i=>!old?.rounds[l].includes(i))
-  const ids=l===0&&!old?[0,1,2,...shuffled(available.slice(3))]:shuffled(available)
-  return ids.slice(0,names.length)
+  if(l===0&&!old)return [0,1,2,...shuffled(available.slice(3,16))].slice(0,names.length)
+  // Los últimos cuatro índices son las nuevas preguntas con trampa.
+  const tricks=shuffled(available.filter(i=>i>=16))
+  const regular=shuffled(available.filter(i=>i<16))
+  const count=Math.min(2,Math.ceil(names.length/4))
+  return shuffled([...tricks.slice(0,count),...regular.slice(0,names.length-count)])
  })
  db.logic={names,rounds,turn:0,answers:[],order:shuffled([1,2,3]),done:false}
  save()

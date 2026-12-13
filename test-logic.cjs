@@ -6,8 +6,8 @@ const alert=()=>alerts++,confirm=()=>true
 function form(names){return {preventDefault(){},target:{querySelectorAll:()=>names.map(value=>({value}))}}}
 eval(['summit.js','pointing.js','logic.js','app.js'].map(x=>fs.readFileSync(x,'utf8')).join('\n')+`
 assert(view.innerHTML.includes('Lógica por turnos'))
-assert.equal(new Set(logicBank.flat().map(q=>q[0])).size,80)
-assert(logicBank.every(deck=>deck.length===16&&deck.every(q=>q.length===5&&new Set(q.slice(1,4)).size===3)))
+assert.equal(new Set(logicBank.flat().map(q=>q[0])).size,100)
+assert(logicBank.every(deck=>deck.length===20&&deck.every(q=>q.length===5&&new Set(q.slice(1,4)).size===3)))
 logicStart(form(['Ana',' ana ']))
 assert.equal(alerts,1)
 for(let n=2;n<=8;n++){
@@ -20,6 +20,7 @@ for(let n=2;n<=8;n++){
   if(!prev)assert.deepEqual(db.logic.rounds[0].slice(0,3),[0,1,2].slice(0,n))
   db.logic.rounds.forEach((ids,l)=>{
    assert.equal(new Set(ids).size,n)
+   if(l>0||prev)assert(ids.some(id=>id>=16))
    if(prev)assert(!ids.some(id=>prev.rounds[l].includes(id)))
   })
   for(let t=0;t<n*5;t++){
