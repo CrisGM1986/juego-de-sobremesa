@@ -9,6 +9,7 @@ show('¿A qué jugamos?',tile(`<svg viewBox="0 0 100 100" fill="#ffda69" stroke=
 tile('✴ Especial Navidad','160 preguntas para toda la mesa →',"draw('Navidad')",'mint')+
 tile('▲ A la cima',db.summit?'En equipo · Nivel '+(db.summit.level+1)+' de 5 →':'Preguntas en equipo · 5 niveles →','summit()','gold')+
 tile('☞ ¿Quién es más probable que…?',db.pointing&&db.pointing.phase!=='end'?'Continuar · '+db.pointing.team.length+' jugadores →':'A la de tres, ¡señalad! · Con marcador','pointing()','pink')+
+tile('◆ Lógica por turnos',db.logic?(db.logic.done?'Ver clasificación · Nueva partida':'Continuar · '+db.logic.names.length+' jugadores'):'2 a 8 jugadores · 5 rondas','logicPlay()','blue')+
 '<h2>Marcadores</h2><div class="grid">'+tile('♠ Remi','Anotar victorias','score(0)','pink')+tile('♦ Rumy','Anotar victorias','score(1)','gold')+'</div>'+tile('＋ Otro juego','Marcador universal','games()','')+button('Mis preguntas y favoritas','favorites()'))
 }
 const modesList=['Familiar','Navidad','Planes y viajes','Risas','En familia','Adultos']
@@ -80,6 +81,8 @@ function restoreScreen(route){
  restoring=true
  try{
   switch(screen){
+   case 'logicSetup':return logicSetup()
+   case 'logic':return logicPlay()
    case 'themes':return modes()
    case 'card':return displayCard(...args)
    case 'stars':return favorites(...args)
