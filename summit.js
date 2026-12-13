@@ -95,7 +95,7 @@ Música actual|¿Qué cantante islandesa colabora con Rosalía en «Berghain»?|
 ].map(deck=>deck.split('\n').map(line=>line.split('|')))
 
 // Mantener los índices de las partidas guardadas. Dos temas distintos por ronda.
-const coreSizes=summitDecks.map(deck=>deck.length)
+
 popDecks.forEach((rows,i)=>summitDecks[i].push(...rows))
 const extraScreen = [
  ['Cine|¿Qué tipo de animal es el protagonista de Ratatouille?|Rata|Gato|Conejo','Series|¿En qué ciudad viven los Simpson?|Springfield|Shelbyville|Boston'],
@@ -106,24 +106,135 @@ const extraScreen = [
 ]
 extraScreen.forEach((rows,l)=>summitDecks[l].push(...rows.map(row=>row.split('|'))))
 
-// Cada partida usa la mitad del nivel. Reservamos la otra para la siguiente.
-// Separar cine y series permite dos parejas de temas distintos incluso al reintentar.
-function summitPools(level,avoid=[]){
- const base=coreSizes[level]
- const buckets=[Array.from({length:base},(_,i)=>i),[12,18],[13,19],[14,15],[16,17]]
+// Se añaden al final para conservar los índices de partidas anteriores.
+const summitExpansion=[
+`Naturaleza|¿Qué animal cambia de color y mueve los ojos de forma independiente?|Camaleón|Iguana|Salamandra
+Geografía|¿En qué ciudad española puedes visitar la Alhambra?|Granada|Córdoba|Sevilla
+Ciencia|¿Qué órgano impulsa la sangre por el cuerpo?|Corazón|Pulmón|Hígado
+Lengua|¿Cuál de estas palabras significa lo contrario de «escaso»?|Abundante|Insuficiente|Limitado
+Deporte|¿Qué tarjeta obliga a un futbolista a abandonar el campo por expulsión?|Roja|Amarilla|Verde
+Música|¿Cuál de estos instrumentos se toca soplando?|Clarinete|Violonchelo|Xilófono
+Lógica|Si repartís 24 croquetas entre seis personas a partes iguales, ¿cuántas toca a cada una?|4|6|3
+Cocina|¿Qué fruta se seca para obtener pasas tradicionales de Málaga?|Uva|Ciruela|Higo
+Historia|¿Qué pueblo construyó el acueducto de Segovia?|Romano|Vikingo|Inca
+Arte|¿Qué se pinta en un autorretrato?|El propio artista|Un paisaje|Una escena histórica
+Geografía|¿Cuál de estas ciudades está en una isla?|Palma|Málaga|Santander
+Ciencia|¿Qué utilizamos para medir la temperatura?|Termómetro|Barómetro|Brújula
+Cine|En Buscando a Nemo, ¿qué pez es Nemo?|Pez payaso|Pez globo|Pez espada
+Cine|¿Qué pierde Cenicienta cuando sale corriendo del baile?|Un zapato|Una corona|Un guante
+Series|¿En qué tipo de edificio viven los protagonistas de Aquí no hay quien viva?|Una comunidad de vecinos|Un hotel|Un internado
+Series|¿Qué animal es Bluey en la serie infantil del mismo nombre?|Una perrita|Una conejita|Una gatita
+Videojuegos|¿Qué personaje amarillo recorre un laberinto comiendo puntos y evitando fantasmas?|Pac-Man|Sonic|Kirby
+Videojuegos|¿En qué juego encajas piezas que caen para completar líneas horizontales?|Tetris|Los Sims|Mario Kart
+Música actual|¿Qué artista canta «Despechá»?|Rosalía|Ana Mena|Shakira
+Música actual|¿Qué cantante tiene una gira llamada The Eras Tour?|Taylor Swift|Ariana Grande|Dua Lipa`,
+`Naturaleza|¿En qué se transforma una oruga de mariposa antes de hacerse adulta?|Crisálida|Renacuajo|Semilla
+Geografía|¿En qué comunidad autónoma se encuentra Santiago de Compostela?|Galicia|Asturias|Cantabria
+Ciencia|¿Qué fuerza hace que una pelota vuelva al suelo tras lanzarla hacia arriba?|Gravedad|Magnetismo|Electricidad
+Lengua|¿Cuál es el plural de «régimen»?|Regímenes|Régimenes|Regimenes
+Deporte|¿Cómo se llama el golpe que pone la pelota en juego al iniciar un punto de tenis?|Saque|Volea|Revés
+Música|¿Qué grupo británico formaron John, Paul, George y Ringo?|The Beatles|Queen|Oasis
+Lógica|Una bolsa contiene solo caramelos de limón y fresa. Si hay 12 y 5 son de limón, ¿cuántos son de fresa?|7|6|8
+Cocina|¿Qué ingrediente da su color habitual al salmorejo cordobés?|Tomate|Remolacha|Pimiento rojo
+Historia|¿Qué navegante completó la primera vuelta al mundo tras la muerte de Magallanes?|Juan Sebastián Elcano|Cristóbal Colón|Vasco da Gama
+Arte|¿En qué museo de Madrid se expone el Guernica?|Reina Sofía|Prado|Thyssen-Bornemisza
+Geografía|¿Qué mar separa el sur de Europa del norte de África?|Mediterráneo|Rojo|Báltico
+Ciencia|¿Qué planeta es famoso por sus grandes anillos visibles con telescopio?|Saturno|Marte|Mercurio
+Cine|¿En qué película de animación se canta «No se habla de Bruno»?|Encanto|Coco|Vaiana
+Cine|¿Qué vehículo se convierte en máquina del tiempo en Regreso al futuro?|Un coche|Una moto|Un autobús
+Series|En Los Simpson, ¿cómo se llama el dueño del bar al que va Homer?|Moe|Ned|Seymour
+Series|¿Qué personaje de Friends trabaja como paleontólogo?|Ross|Chandler|Joey
+Videojuegos|¿Qué deporte se mezcla con coches en Rocket League en su modo clásico?|Fútbol|Tenis|Rugby
+Videojuegos|¿En qué saga puedes crear una familia y construirle una casa en el barrio de Willow Creek?|Los Sims|Animal Crossing|Civilization
+Música actual|¿Qué artista argentino grabó la sesión número 53 con Shakira?|Bizarrap|Duki|Trueno
+Música actual|¿Qué cantante colombiana lanzó el álbum Mañana será bonito?|Karol G|Shakira|Greeicy`,
+`Naturaleza|¿Cuál de estos animales es un marsupial?|Koala|Panda gigante|Lémur
+Geografía|¿Qué río desemboca en el Atlántico junto a Lisboa?|Tajo|Duero|Ebro
+Ciencia|¿Qué tipo de energía aprovechan los aerogeneradores?|Eólica|Geotérmica|Mareomotriz
+Lengua|¿Qué palabra contiene un hiato?|País|Cielo|Puerta
+Deporte|¿Qué color lleva el líder de la clasificación general del Tour de Francia?|Amarillo|Rosa|Verde
+Música|¿Cuál de estos compositores nació en Salzburgo?|Mozart|Beethoven|Vivaldi
+Lógica|Si dos pizzas iguales se reparten entre ocho personas por igual, ¿qué parte de una pizza recibe cada una?|Un cuarto|Un octavo|Un tercio
+Cocina|¿Qué cereal es la base de un risotto tradicional?|Arroz|Trigo|Maíz
+Historia|¿Qué ciudad andaluza fue capital del califato proclamado por Abderramán III?|Córdoba|Granada|Sevilla
+Arte|¿En qué ciudad se encuentra la basílica de la Sagrada Familia de Gaudí?|Barcelona|Valencia|Reus
+Geografía|¿Qué cordillera marca gran parte de la frontera entre España y Francia?|Pirineos|Alpes|Apeninos
+Ciencia|¿En qué capa del planeta vivimos y encontramos los continentes?|Corteza|Manto|Núcleo externo
+Cine|¿Qué actriz interpreta a Hermione Granger en las ocho películas de Harry Potter?|Emma Watson|Emma Stone|Emma Roberts
+Cine|¿En qué ciudad italiana se ambienta la historia de Romeo y Julieta de Shakespeare en la película de Franco Zeffirelli?|Verona|Florencia|Roma
+Series|¿Cómo se llama la cafetería donde se reúne el grupo de Friends?|Central Perk|Monk’s Café|Café Nervosa
+Series|¿Qué serie española se desarrolla en el colegio Las Encinas?|Élite|Física o química|El internado
+Videojuegos|¿Qué mineral de Minecraft permite construir circuitos y activar mecanismos con señales?|Redstone|Lapislázuli|Esmeralda
+Videojuegos|¿Qué compañía fabrica la consola Switch?|Nintendo|Sony|Microsoft
+Música actual|¿Quién canta «Flowers», el sencillo publicado en 2023?|Miley Cyrus|Selena Gomez|Demi Lovato
+Música actual|¿Con qué canción representó Chanel a España en Eurovisión 2022?|SloMo|Eaea|Zorra`,
+`Naturaleza|¿Qué parte de la flor recibe el polen en la polinización?|Estigma|Pétalo|Sépalo
+Geografía|¿Qué capital europea está dividida por el río Moldava?|Praga|Varsovia|Bruselas
+Ciencia|¿Cuál es el gas más abundante en la atmósfera de la Tierra?|Nitrógeno|Oxígeno|Dióxido de carbono
+Lengua|¿Qué escritor creó al detective Sherlock Holmes?|Arthur Conan Doyle|Agatha Christie|Julio Verne
+Deporte|En baloncesto FIBA, ¿cuántos segundos tiene un equipo al iniciar una posesión completa para lanzar a canasta?|24|30|14
+Música|¿Qué instrumento se afina normalmente con las notas sol, re, la y mi, de grave a agudo?|Violín|Viola|Violonchelo
+Lógica|De 40 personas, el 60 % pide café. La mitad de quienes piden café lo toma solo. ¿Cuántas lo toman solo?|12|20|24
+Cocina|¿Qué salsa clásica se prepara con mantequilla, harina y leche?|Bechamel|Holandesa|Mayonesa
+Historia|¿Qué reina de Castilla se casó con Fernando de Aragón en 1469?|Isabel I|Juana I|Isabel II
+Arte|¿Qué arquitecto diseñó el Museo Guggenheim de Bilbao?|Frank Gehry|Norman Foster|Santiago Calatrava
+Geografía|¿Qué país sudamericano tiene costas en el Pacífico y en el Caribe?|Colombia|Perú|Ecuador
+Ciencia|¿Qué planeta tarda menos tiempo en completar una órbita alrededor del Sol?|Mercurio|Venus|Marte
+Cine|¿Qué actor interpreta al protagonista de El show de Truman?|Jim Carrey|Tom Hanks|Robin Williams
+Cine|¿Qué cineasta dirigió E.T., el extraterrestre y Parque Jurásico?|Steven Spielberg|George Lucas|James Cameron
+Series|¿En qué ciudad se ambienta principalmente la serie de atracos Lupin protagonizada por Omar Sy?|París|Marsella|Lyon
+Series|¿Cómo se llama el pueblo ficticio alemán donde transcurre Dark?|Winden|Hawkins|Twin Peaks
+Videojuegos|¿En qué reino subterráneo se desarrolla Hollow Knight?|Hallownest|Hyrule|Skyrim
+Videojuegos|¿En qué saga de videojuegos aparece el mapa Dust II?|Counter-Strike|Splatoon|Rocket League
+Música actual|¿Qué grupo interpretó «Zorra» en Eurovisión 2024?|Nebulossa|Tanxugueiras|Marlena
+Música actual|¿Qué artista canta «BIRDS OF A FEATHER» en el álbum Hit Me Hard and Soft?|Billie Eilish|Olivia Rodrigo|Lorde`,
+`Naturaleza|¿Qué grupo de animales incluye a los corales y a las medusas?|Cnidarios|Equinodermos|Moluscos
+Geografía|¿Qué país rodea por completo a Lesoto?|Sudáfrica|Namibia|Botsuana
+Ciencia|¿Qué unidad del Sistema Internacional mide la intensidad de corriente eléctrica?|Amperio|Voltio|Vatio
+Lengua|¿Qué figura retórica consiste en repetir palabras al comienzo de varios versos seguidos?|Anáfora|Hipérbaton|Metonimia
+Deporte|¿Qué tenista completó en 1988 el Golden Slam individual, ganando los cuatro grandes y el oro olímpico?|Steffi Graf|Martina Navratilova|Serena Williams
+Música|¿Quién compuso la ópera La flauta mágica?|Mozart|Verdi|Puccini
+Lógica|En un torneo de cinco equipos todos se enfrentan una vez entre sí. ¿Cuántos partidos se juegan?|10|15|20
+Cocina|¿Qué legumbre se utiliza tradicionalmente para elaborar el tofu?|Soja|Lenteja|Cacahuete
+Historia|¿Qué tratado de 1494 fijó una línea de reparto entre las coronas de Castilla y Portugal?|Tordesillas|Utrecht|Versalles
+Arte|¿En qué museo se expone El nacimiento de Venus de Botticelli?|Galería Uffizi|Museo del Prado|Museo del Louvre
+Geografía|¿Qué río desemboca en el mar Negro formando un delta entre Rumanía y Ucrania?|Danubio|Ródano|Volga
+Ciencia|¿Qué científico formuló las tres leyes del movimiento planetario que llevan su apellido?|Johannes Kepler|Galileo Galilei|Nicolás Copérnico
+Cine|¿Quién dirigió la película de animación El viaje de Chihiro?|Hayao Miyazaki|Akira Kurosawa|Makoto Shinkai
+Cine|¿Qué película de Alejandro Amenábar ganó el Óscar a la mejor película de habla no inglesa en 2005?|Mar adentro|Los otros|Abre los ojos
+Series|¿Qué actriz interpreta a la reina Isabel II en las dos primeras temporadas de The Crown?|Claire Foy|Olivia Colman|Imelda Staunton
+Series|En Stranger Things, ¿qué juego de rol inspira los nombres de varias criaturas del Mundo del Revés?|Dungeons & Dragons|La llamada de Cthulhu|Vampiro: la mascarada
+Videojuegos|¿Qué estudio desarrolló Elden Ring y Dark Souls?|FromSoftware|Capcom|Square Enix
+Videojuegos|¿Cómo se llama la ciudad submarina del primer BioShock?|Rapture|Columbia|Midgar
+Música actual|¿Con qué canción ganó Nemo Eurovisión en 2024?|The Code|Tattoo|Europapa
+Música actual|¿Qué álbum de Beyoncé incluye la canción «Texas Hold ’Em»?|Cowboy Carter|Renaissance|Lemonade`
+]
+summitExpansion.forEach((rows,l)=>summitDecks[l].push(...rows.split('\n').map(row=>row.split('|'))))
+
+function summitGroup(row){
+ if(['Cine','Series'].includes(row[0]))return 1
+ return ['Videojuegos','Música actual'].includes(row[0])?2:0
+}
+// Repartir por categorías mantiene separados los mazos de partidas consecutivas.
+function summitPools(level,avoid=[],start=0){
  const pools=[[],[]]
- for(const bucket of buckets){
+ const deck=summitDecks[level]
+ for(const category of [0,1,2]){
+  const bucket=deck.map((_,i)=>i).filter(i=>i>=start&&summitGroup(deck[i])===category)
   const ids=shuffled(bucket).sort((a,b)=>Number(avoid.includes(a))-Number(avoid.includes(b)))
   ids.forEach((id,i)=>pools[Number(i>=ids.length/2)].push(id))
  }
  return pools
 }
-function summitPicks(level,previous,pool){
+function summitPicks(level,previous,pool,used=[]){
  const available=pool.filter(i=>!previous.includes(i))
- const base=coreSizes[level]
- const screen=available.filter(i=>['Cine','Series'].includes(summitDecks[level][i][0]))
- const other=available.filter(i=>i>=base&&!screen.includes(i))
- return shuffled([...shuffled(available.filter(i=>i<base)).slice(0,3),shuffled(screen)[0],shuffled(other)[0]])
+ const picks=[]
+ for(const group of [0,1,2]){
+  const ids=shuffled(available.filter(i=>summitGroup(summitDecks[level][i])===group))
+  ids.sort((a,b)=>used.lastIndexOf(a)-used.lastIndexOf(b))
+  picks.push(...ids.slice(0,group===0?3:1))
+ }
+ return shuffled(picks)
 }
 function shuffled(values){
  const copy=[...values]
@@ -141,11 +252,21 @@ function summitRound(level,previous=[]){
  if(!pools){
   // Una partida guardada antes de esta actualización solo conserva la última ronda.
   pools=summitDecks.map((_,l)=>summitPools(l,old?.level===l?old.picks:[]))
- }else if(newGame){
+ }else{
+  pools=pools.map((pair,l)=>{
+   const count=pair[0].length+pair[1].length
+   if(count===summitDecks[l].length)return pair
+   const added=summitPools(l,[],count)
+   return pair.map((ids,i)=>ids.concat(added[i]))
+  })
+ }
+ if(newGame&&old?.pools){
   pools=pools.map(([used,reserved])=>[reserved,used])
  }
- const picks=summitPicks(level,previous,pools[level][0])
- db.summit={pools,level,picks,orders:picks.map(()=>shuffled([2,3,4])),answers:[],index:0}
+ const used=old?.used||summitDecks.map(()=>[])
+ const picks=summitPicks(level,previous,pools[level][0],used[level])
+ used[level]=used[level].filter(i=>!picks.includes(i)).concat(picks)
+ db.summit={used,pools,level,picks,orders:picks.map(()=>shuffled([2,3,4])),answers:[],index:0}
  save()
  summit()
 }

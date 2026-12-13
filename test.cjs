@@ -4,8 +4,22 @@ const view={},localStorage={getItem(){return this.data},setItem(k,v){this.data=v
 view.querySelector=document.querySelector
 eval(['legacy.js','cards.js','summit.js','pointing.js','app.js'].map(x=>fs.readFileSync(x,'utf8')).join('\n')+`
 assert(view.innerHTML.includes('A la cima'))
-assert.equal(new Set(summitDecks.flat().map(q=>q[1])).size,100)
-assert(summitDecks.every(deck=>deck.length===20&&deck.every(q=>q.length===5&&new Set(q.slice(2)).size===3)))
+assert.equal(new Set(summitDecks.flat().map(q=>q[1])).size,200)
+assert(summitDecks.every(deck=>deck.length===40&&deck.every(q=>q.length===5&&new Set(q.slice(2)).size===3)))
+
+db.summit={level:0,pools:summitDecks.map(()=>[[0,1,2,3,4,5,12,13,14,16],[6,7,8,9,10,11,18,19,15,17]])}
+const covered=new Set()
+for(let run=0;run<8;run++){
+ for(let level=0;level<5;level++){
+  summitRound(level)
+  const pair=db.summit.pools[level]
+  assert.equal(new Set(pair.flat()).size,40)
+  assert.equal(pair[0].length,20)
+  for(const id of db.summit.picks)covered.add(summitDecks[level][id][1])
+ }
+}
+assert.equal(covered.size,200)
+delete db.summit
 summit()
 summitRound(0)
 for(let l=0;l<5;l++){
@@ -14,7 +28,7 @@ for(let l=0;l<5;l++){
   const picks=summitPicks(l,prev,db.summit.pools[l][0])
   assert.equal(new Set(picks).size,5)
   assert(picks.every(i=>!prev.includes(i)))
-  const pop=picks.filter(i=>i>=12)
+  const pop=picks.filter(i=>summitGroup(summitDecks[l][i])!==0)
   assert.equal(pop.length,2)
   assert.equal(new Set(pop.map(i=>summitDecks[l][i][0])).size,2)
   prev=picks
@@ -40,7 +54,7 @@ for(let run=0;run<30;run++){
    }
   }
  }
- assert.equal(seen.size,50)
+ assert.equal(seen.size,75)
  lastGame=seen
 }
 summitRound(0)
