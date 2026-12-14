@@ -11,6 +11,38 @@ function pack(category,expected,lines){
   cards.push({category,left:prefix+a,right:prefix+b,id:'v2-'+category+'-'+i})
  })
 }
+pack('Especial notarías',30,`
+Preparar diez testamentos sencillos, todos iguales|Preparar una sola compraventa de esas que te quitan el sueño
+Encontrarte al cliente más pesado en la puerta nada más llegar|Recibir la llamada de tu cliente más amable justo cuando ya tienes el abrigo puesto
+Que te digan «es una preguntita» y saquen una carpeta de anillas|Que te digan «te lo he mandado todo» y sea una foto borrosa de un sobre
+Tener a los ocho hermanos de una herencia en una sala|Tenerlos en un grupo de WhatsApp contigo
+Que la impresora se atasque en el último folio de una hipoteca|Que el escáner se coma dos hojas y tengas que averiguar cuáles
+Que todos los clientes lleguen media hora antes|Que todos lleguen diez minutos tarde y con prisa
+Pasarte la mañana buscando un protocolo de 1987|Pasártela intentando localizar al único heredero que no coge el teléfono
+Recibir treinta fotos del mismo DNI|Recibir un PDF de cien páginas para buscar un solo DNI
+Que el banco cambie las condiciones cuando ya está todo impreso|Que los compradores decidan cambiar los porcentajes en la sala de firmas
+Contestar al teléfono todo el viernes|Atender el mostrador todo el lunes
+Que un cliente te reconozca en la playa y te pregunte por su escritura|Que tu cuñado lleve la nota simple a la cena de Navidad
+Compartir mesa con quien se lleva todos los bolis|Compartir impresora con quien siempre deja la bandeja vacía
+Que cada cliente te traiga una caja de bombones|Que cada cliente te traiga toda la documentación a la primera
+Descubrir que llevas toda la mañana llamando al comprador por el nombre del vendedor|Descubrir que has estado tratando de usted a una antigua compañera de clase
+Explicar veinte veces dónde se aparca|Explicar veinte veces que la notaría de al lado es otra notaría
+Que te dicten una referencia catastral por teléfono con música de fondo|Que te la apunten a mano sin distinguir los ceros de las oes
+Organizar una firma con doce personas que trabajan a turnos|Conseguir que dos ex se pongan de acuerdo sobre quién se queda el garaje
+Que tu café se enfríe en cada firma|Que suene el teléfono cada vez que muerdes la tostada
+Recibir un correo con quince adjuntos llamados «documento»|Recibir quince correos con el asunto «Ah, se me olvidaba»
+Que el notario te pregunte «¿tienes un minuto?» a última hora|Que una compañera te diga «te he dejado una cosita fácil para mañana»
+Tener un botón para encontrar cualquier expediente|Tener otro para saber cuánto va a durar de verdad cada firma
+Que te toque leer en voz alta todos los linderos de una finca rústica|Que te toque deletrear todos los apellidos de una familia extranjera
+Que el cliente venga sin cita pero con todo preparado|Que venga con cita y solo traiga el móvil al 1 % de batería
+Que te llamen cada cinco minutos para saber si está la copia|Que se sienten delante de tu mesa a esperar en silencio
+Tener que descifrar las anotaciones del notario|Tener que descifrar tus propias anotaciones del viernes pasado
+Que la gestoría te mande cinco versiones del borrador|Que te mande una sola y luego te explique todos los cambios por teléfono
+Pasar diciembre sin ninguna firma de última hora|Poder elegir tus vacaciones antes que nadie durante tres años
+Que un cliente te enseñe las fotos de la reforma de su piso|Que te cuente con todo detalle por qué no se habla con su hermana
+Que la fotocopiadora anuncie en voz alta quién la ha dejado sin papel|Que el teléfono anuncie cuántas veces ha llamado ya esa persona hoy
+Salir una hora antes el viernes y dejar una herencia complicada para el lunes|Quedarte una hora más y salir con la mesa despejada
+`)
 pack('Navidad',160,`
 Que|nadie toque el móvil en toda la noche|todos estén pendientes del móvil toda la noche
 Hablar toda la cena|cantando villancicos|como si cantaras los premios de la Lotería de Navidad

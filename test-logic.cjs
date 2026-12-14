@@ -43,4 +43,35 @@ for(let n=2;n<=8;n++){
  }
 }
 `)
-console.log('21 partidas completas OK')
+eval(['summit.js','pointing.js','logic.js','app.js'].map(x=>fs.readFileSync(x,'utf8')).join('\n')+`
+assert.equal(new Set(notaryBank.flat().map(q=>q[0])).size,80)
+assert(notaryBank.every(deck=>deck.length===16&&deck.every(q=>q.length===5&&q.every(Boolean)&&new Set(q.slice(1,4)).size===3)))
+const notaryForm=form(Array.from({length:8},(_,i)=>'Jugadora '+i))
+notaryForm.target.elements={theme:{value:'notarias'}}
+logicResize({form:notaryForm.target,value:8})
+assert(view.innerHTML.includes('value="notarias" selected'))
+let previous
+for(let run=0;run<2;run++){
+ logicStart(notaryForm)
+ const rounds=db.logic.rounds
+ rounds.forEach((ids,l)=>{
+  assert.equal(new Set(ids).size,8)
+  if(previous)assert(ids.every(id=>!previous[l].includes(id)))
+ })
+ previous=rounds
+ for(let t=0;t<40;t++){
+  const l=Math.floor(t/8),q=notaryBank[l][rounds[l][t%8]]
+  assert(view.innerHTML.includes(esc(q[0])))
+  logicAnswer(2)
+  db.logic=JSON.parse(localStorage.getItem('mesa1')).logic
+  logicPlay()
+  assert(view.innerHTML.includes(esc(q[4])))
+  logicNext()
+ }
+ logicSetup()
+ assert(view.innerHTML.includes('Ver clasificación'))
+}
+logicStart(form(['Ana','Bea']))
+assert.equal(db.logic.theme,'general')
+`)
+console.log('21 partidas generales y 2 de notarías OK')

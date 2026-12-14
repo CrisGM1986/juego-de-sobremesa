@@ -102,12 +102,97 @@ En una isla hay dos peluquerías. En una, el peluquero luce un corte impecable. 
 Son las doce de la noche y está lloviendo en Madrid. En una semana sin cambio de hora, ¿qué probabilidad hay de ver el sol sobre el horizonte de Madrid exactamente 72 horas después?|Ninguna|Depende de las nubes|La misma que a mediodía|Son tres días exactos. Volverá a ser medianoche aunque haya dejado de llover.`
 ].map(rows=>rows.split('\n').map(row=>row.split('|')))
 
-function logicSetup(names=db.logic?.names||['','']){
+const notaryBank=[
+`Si dono al hijo de mi hijo, ¿a quién estoy donando?|A mi nieto|A mi sobrino|A mi hijo|El hijo de tu hijo es tu nieto.
+La compradora es hermana de mi madre. ¿Quién es para mí?|Mi tía|Mi prima|Mi abuela|Las hermanas de tu madre son tus tías.
+El vendedor es el padre de mi padre. ¿Qué parentesco nos une?|Es mi abuelo|Es mi tío|Es mi hermano|Sube dos generaciones por la rama paterna.
+La hija de mi hermana viene a firmar. ¿Quién es?|Mi sobrina|Mi prima|Mi nieta|Tu hermana es su madre y tú eres su tía o su tío.
+La madre de mi marido pide cita. ¿Quién es para mí?|Mi suegra|Mi cuñada|Mi consuegra|Es la madre de tu cónyuge.
+Vienen a firmar dos parejas y una persona sola. ¿Cuántas sillas hay que preparar en la sala para que nadie se quede de pie durante la firma?|6|3|5|¡Que el notario también se sienta! Cuatro personas de las dos parejas, una que viene sola y el notario. En total, seis.
+Hay cuatro copias en mi mesa. Entrego todas menos una. ¿Cuántas quedan?|1|3|0|La única que no entregas sigue en la mesa.
+Una firma empieza a las diez y dura media hora. ¿Cuándo termina?|10:30|10:15|11:00|Media hora son treinta minutos.
+Después del protocolo 999 viene el…|1000|990|1001|Suma una unidad a 999.
+Dos hermanas compran a partes iguales. ¿Qué porcentaje compra cada una?|50 %|25 %|75 %|Cada una compra la mitad.
+Imprimo tres escrituras de dos hojas cada una. ¿Cuántas hojas gasto?|6|5|9|Son tres grupos de dos hojas.
+El hermano de mi mujer recoge una copia. ¿Quién es para mí?|Mi cuñado|Mi yerno|Mi suegro|Es hermano de tu cónyuge.
+El marido de mi hija viene a la notaría. ¿Quién es?|Mi yerno|Mi suegro|Mi sobrino|Yerno es el marido de tu hija.
+Tengo citas el lunes, el miércoles y el viernes. ¿Qué día hay entre las dos primeras?|Martes|Jueves|Sábado|El martes queda entre lunes y miércoles.
+¿Cuántas caras de papel escaneo si hay tres hojas escritas por ambos lados?|6|3|5|Cada hoja tiene dos caras escritas.
+La clienta me da dos llaves del piso y una del garaje. Una del piso está repetida. ¿Cuántas llaves tengo en la mano?|3|2|1|Aunque abran la misma puerta, son dos llaves del piso y una del garaje.`,
+`El hijo de mi tía, hermana de mi padre, me vende su piso. ¿Quién es?|Mi primo|Mi sobrino|Mi tío|Vuestros padres son hermanos.
+La madre de la novia y la madre del novio firman juntas tras la boda. ¿Qué son entre sí?|Consuegras|Cuñadas|Concuñadas|Son las madres de los dos cónyuges.
+Mi hija dona a la madre de su madre. Yo soy su madre. ¿A quién dona?|A mi madre|A mi hermana|A mi hija|La abuela materna de tu hija es tu madre.
+La cita de las 12:10 se adelanta 25 minutos. ¿A qué hora vienen?|11:45|11:55|12:35|Retrocede diez minutos hasta las doce y luego otros quince.
+Archivo del protocolo 41 al 45, ambos incluidos. ¿Cuántos guardo?|5|4|6|Son el 41, 42, 43, 44 y 45.
+Tres compradores adquieren un cuarto cada uno. ¿Qué parte queda por vender?|Un cuarto|Un tercio|La mitad|Han comprado tres de los cuatro cuartos.
+La impresora saca 8 hojas por minuto. ¿Cuántos minutos necesita para 40 hojas?|5|4|6|Cinco grupos de ocho suman cuarenta.
+Ana firma antes que Luz y Luz antes que Sol. ¿Quién firma en segundo lugar?|Luz|Sol|Ana|Luz queda entre Ana y Sol.
+Las carpetas llevan los números 7, 14, 21, 28… Si el salto es fijo, ¿cuál sigue?|35|34|36|Añade siete al 28.
+Entran seis clientes, salen dos y vuelven a entrar esos dos. ¿Cuántos clientes distintos han entrado?|6|8|4|Los dos que regresan ya estaban contados.
+Una escritura tiene 15 páginas. La imprimo a doble cara. ¿Cuántas hojas uso como mínimo?|8|7|15|Siete hojas contienen catorce páginas y queda una página suelta.
+El vendedor recibe la mitad de 80 y luego la mitad de lo que falta. ¿Cuánto ha recibido en total?|60|40|80|Primero recibe 40 y luego otros 20.
+Ayer firmamos un poder. Mañana es jueves. ¿Cuándo firmamos?|El martes|El miércoles|El lunes|Hoy es miércoles y ayer fue martes.
+De diez expedientes, cuatro son poderes y el resto son testamentos. Termino dos testamentos. ¿Cuántos testamentos quedan pendientes?|4|6|8|Había seis testamentos y terminas dos.
+Una madre reparte doce fincas por igual entre sus tres hijos. Uno vende dos de las que recibió. ¿Cuántas conserva ese hijo?|2|4|6|Recibe cuatro y se queda con dos.
+Hay cinco personas delante de mí en la cola de copias y tres detrás. ¿Cuántas personas somos?|9|8|10|Cuenta las cinco de delante, las tres de detrás y a ti.`,
+`Dos madres y dos hijas firman una venta. Solo hay tres firmantes. ¿Quién tiene dos papeles?|La madre de la más joven|La más joven|La mayor|La del medio es hija de la abuela y madre de la nieta.
+Soy hija única. La madre de la compradora es hija de mi madre. ¿Quién compra?|Mi hija|Mi hermana|Mi madre|La única hija de tu madre eres tú.
+Mi hermano tiene una única hermana y soy yo. ¿Qué soy para el hijo de esa hermana?|Su madre|Su tía|Su prima|Si la hermana eres tú, el hijo es el tuyo.
+Una finca se reparte por mitades. Una mitad se reparte entre cuatro personas por igual. ¿Qué fracción de la finca recibe cada una de esas cuatro?|1/8|1/4|1/6|Divide un medio entre cuatro.
+De 24 copias entrego un tercio por la mañana y la mitad de las restantes por la tarde. ¿Cuántas quedan?|8|4|12|Entregas ocho y después ocho de las dieciséis que quedan.
+Reservo tres firmas de 20 minutos con 5 minutos de pausa entre firmas. Empiezo a las 9:00. ¿Cuándo acabo?|10:10|10:15|10:00|Hay sesenta minutos de firma y solo dos pausas.
+Cuatro hermanos se saludan una vez por pareja antes de firmar. ¿Cuántos saludos hay?|6|8|12|El primero saluda a tres, el segundo a dos más y el tercero al último.
+El protocolo de la venta es par, mayor que 124 y menor que 130. No es el 128. ¿Cuál es?|126|125|130|Solo 126 y 128 son pares dentro del intervalo.
+La copia está en el cajón de arriba, en el central o en el de abajo. Está por encima del central. ¿Dónde está?|Arriba|En el central|Abajo|Solo hay un cajón por encima del central.
+Ana, Bea y Eva se reparten un poder, una venta y un acta. Eva lleva el acta y Ana no lleva la venta. ¿Quién lleva el poder?|Ana|Bea|Eva|A Ana solo le queda el poder.
+Un piso y un garaje cuestan juntos 130 000 €. El piso cuesta 110 000 € más que el garaje. ¿Cuánto cuesta el garaje?|10 000 €|20 000 €|15 000 €|El piso vale 120 000 y el garaje 10 000. La diferencia es 110 000.
+Numeras los folios del 1 al 20. ¿Cuántas veces escribes la cifra 1?|12|11|10|Aparece diez veces en las decenas y dos en las unidades, en 1 y 11.
+Si hoy es jueves y la firma será dentro de 17 días naturales, ¿qué día será?|Domingo|Sábado|Lunes|Dos semanas te dejan en jueves y tres días más en domingo.
+Dos impresoras iguales tardan juntas 6 minutos en imprimir un lote repartido a medias. ¿Cuánto tarda una sola en imprimirlo entero al mismo ritmo?|12 minutos|3 minutos|6 minutos|Una sola hace el doble de trabajo.
+En una sala hay cinco firmantes. Cada uno trae a una persona distinta que no firma. Se van dos firmantes con sus acompañantes. ¿Cuántas personas quedan?|6|8|3|De las diez personas se marchan cuatro.
+Un expediente pasa de la mesa de Ana a la de Bea, luego a la de Cris y después vuelve a Ana. Si repite el ciclo, ¿dónde está tras cinco traslados desde Ana?|En la de Cris|En la de Bea|En la de Ana|Los cinco destinos son Bea, Cris, Ana, Bea y Cris.`,
+`Mi abuelo tiene solo dos hijos, mi madre y Pedro. Firma la hija de Pedro. ¿Quién es para mí?|Mi prima|Mi tía|Mi hermana|Pedro es tu tío y su hija es tu prima.
+Soy un hombre sin hermanos ni hermanas. El padre del vendedor es hijo de mi padre. ¿Quién vende?|Mi hijo|Mi padre|Mi sobrino|El único hijo de tu padre eres tú. Tú eres el padre del vendedor.
+Una señora dona a la hija del único hijo de su hija. ¿Qué es la beneficiaria para la señora?|Bisnieta|Nieta|Sobrina nieta|De la señora pasas a su hija, a su nieto y a su bisnieta.
+Ana tiene la mitad de una finca y compra un tercio de la otra mitad. ¿Qué parte tiene ahora?|2/3|5/6|3/4|A sus tres sextos suma un sexto más.
+Tres hermanas tienen un tercio cada una. Una vende toda su parte a las otras dos por igual. ¿Cuánto tiene ahora cada compradora?|1/2|1/6|2/3|Cada una suma un sexto a su tercio.
+De un lote quedan 9 copias tras entregar la mitad y después 3 más. ¿Cuántas había al principio?|24|21|18|Antes de entregar las tres quedaban doce, que eran la mitad del lote.
+Tres citas seguidas duran 15, 25 y 35 minutos. La última acaba a las 13:05. ¿Cuándo empezó la primera?|11:50|12:00|11:40|Resta una hora y quince minutos a las 13:05.
+La firma de Luis va justo después de la de Eva. Ana firma antes que Eva y Tomás después de Luis. Solo firman ellos cuatro. ¿Quién va tercero?|Luis|Eva|Tomás|El orden es Ana, Eva, Luis y Tomás.
+En una fila de clientes, Rosa es séptima desde delante y quinta desde atrás. ¿Cuántos clientes hay?|11|12|13|Hay seis delante de Rosa y cuatro detrás.
+Una carpeta contiene 3 poderes por cada 2 actas. Hay 25 documentos en total, todos de esos dos tipos. ¿Cuántos son poderes?|15|10|12|Hay cinco grupos de cinco documentos, con tres poderes por grupo.
+Se firman 5 escrituras en 4 días, al menos una al día. ¿Cuántos días se firman exactamente dos?|1|2|No se puede saber|Tras asignar una por día solo queda una escritura extra.
+El número de protocolo tiene dos cifras. Suman 9 y la primera es el doble de la segunda. ¿Qué número es?|63|36|72|Seis es el doble de tres y juntos suman nueve.
+Un reloj de la sala adelanta 5 minutos y otro atrasa 7. El adelantado marca las 12:03. ¿Qué marca el otro?|11:51|11:56|12:01|La hora real es 11:58 y el segundo reloj va siete minutos por detrás.
+Tengo tres sellos rojos, cuatro azules y dos verdes en un cajón. Sin mirar, ¿cuántos debo sacar como mínimo para asegurar dos del mismo color?|4|3|5|Puedes sacar uno de cada color. El cuarto repite color seguro.
+Si todos los expedientes urgentes llevan una pegatina y este lleva una, ¿es urgente con seguridad?|No se puede saber|Sí, siempre|Seguro que no|También podría haber expedientes ordinarios con pegatina.
+Dos carpetas pesan juntas 900 g. Una pesa el doble que la otra. ¿Cuánto pesa la más ligera?|300 g|450 g|600 g|El total equivale a tres veces el peso de la ligera.`,
+`Una abuela reparte 120 fichas entre sus tres hijos a partes iguales. El primero reparte su parte entre dos hijas y el segundo entre cuatro. ¿Cuánto más recibe cada hija del primero que cada hija del segundo?|10 fichas|20 fichas|5 fichas|Cada rama recibe 40. Las primeras reciben 20 cada una y las segundas 10.
+De una finca vendo la mitad, luego un tercio de lo que queda y finalmente la mitad del resto. ¿Qué fracción conservo?|1/6|1/3|1/12|Tras la primera venta queda la mitad, tras la segunda un tercio y al final un sexto.
+Un padre tiene hoy el triple de edad que su hija. Dentro de 10 años tendrá el doble. ¿Qué edad tiene hoy la hija?|10 años|15 años|20 años|Hoy tienen 30 y 10. Dentro de diez años tendrán 40 y 20.
+En una firma hay dos padres, dos hijos y un abuelo. Con solo tres personas se cumplen todos los papeles. ¿Cuántas de ellas son a la vez padre e hijo dentro del grupo?|1|2|3|Solo el padre del nieto es también hijo del abuelo dentro del grupo.
+En el archivo hay tres cajas, A, B y C. Solo una etiqueta dice la verdad. A dice «Está aquí», B dice «Está en A» y C dice «No está aquí». ¿Dónde está la escritura?|En B|En A|En C|Las dos primeras dicen lo mismo, así que ambas son falsas. La escritura tampoco está en C.
+Ana, Bea y Cris firman a las 9, 10 y 11, una a cada hora. Ana firma después de Cris y Bea no firma ni primera ni última. ¿Quién firma a las 9?|Cris|Ana|Bea|Bea va en medio y Cris tiene que ir antes que Ana.
+Se tarda 12 minutos en sellar una pila. Otra compañera tarda 6 minutos en sellar una pila igual. Si se reparten el trabajo a sus respectivos ritmos, ¿cuánto tardan juntas en sellar una pila?|4 minutos|9 minutos|3 minutos|En cuatro minutos una sella un tercio y la otra dos tercios.
+La notaría abre a las 9. Una mensajera pasa cada 18 minutos y otra cada 24. Ambas pasan a las 9. ¿Cuándo vuelven a coincidir por primera vez?|10:12|09:42|10:24|Cuatro intervalos de 18 y tres de 24 suman 72 minutos.
+Cinco personas se sientan en fila. Ana está en el centro. Bea está justo a su izquierda y Cris en el extremo derecho. Eva está a la izquierda de Luz. ¿Quién queda entre Ana y Cris?|Luz|Eva|Bea|Los huecos libres son el primero y el cuarto. Eva ocupa el primero y Luz el cuarto.
+El protocolo tiene tres cifras distintas que suman 12. La primera es 5 y la última es el doble de la central más 1. ¿Cuál es?|Ninguno cumple|525|534|Las dos últimas deben sumar siete. Solo encajan 2 y 5 con la regla del doble más uno, pero el 5 se repetiría.
+Hay 30 expedientes. De ellos, 18 tienen copia en papel, 20 tienen copia digital y todos tienen al menos una de las dos. ¿Cuántos tienen ambas?|8|12|10|Al sumar 18 y 20 cuentas 38 copias. Los ocho expedientes de más se han contado dos veces.
+Un expediente tiene entre 20 y 30 hojas. Al agruparlas de 4 en 4 sobra una y de 3 en 3 también sobra una. ¿Cuántas hojas tiene?|25|28|21|Si quitas una hoja, las demás forman grupos exactos de tres y de cuatro. Son 24.
+En una mesa hay 4 carpetas verdes y 5 rojas. A oscuras, ¿cuántas debo coger como mínimo para asegurar que tengo dos verdes?|7|6|3|En el peor caso coges las cinco rojas antes de las dos verdes.
+Una escritura ocupa 60 páginas numeradas desde el 1. ¿Cuántas cifras se imprimen solo para numerarlas?|111|110|120|Hay nueve números de una cifra y 51 de dos. Suma 9 y 102.
+A las 10 queda por revisar la mitad de un expediente. A las 11 he revisado dos tercios de lo que quedaba y faltan 8 páginas. ¿Cuántas páginas tenía en total?|48|24|36|Las ocho pendientes son un tercio de las 24 que quedaban a las diez. El total era el doble.
+Tres socios compran una nave. Ana aporta el doble que Bea y Cris aporta tanto como las otras dos juntas. ¿Qué parte del total aporta Bea?|1/6|1/5|1/3|Por cada parte de Bea hay dos de Ana y tres de Cris. Las seis partes forman el total.`
+].map(rows=>rows.split('\n').map(row=>row.split('|')))
+const logicDeck=theme=>theme==='notarias'?notaryBank:logicBank
+
+function logicSetup(names=db.logic?.names||['',''],theme=db.logic?.theme||'general'){
  visit('logicSetup')
  const active=db.logic&&!db.logic.done
- show('Lógica por turnos', (active?button('Continuar partida','logicPlay()','mint'):'')+
+ show('Lógica por turnos', (db.logic?button(active?'Continuar partida':'Ver clasificación','logicPlay()','mint'):'')+
  '<p>Cinco rondas, de fácil a difícil. Cada persona responde una vez por ronda. Aciertes o falles, pasa el móvil al siguiente.</p>'+
- '<form id="logicForm" onsubmit="logicStart(event)"><label>Número de jugadores<select onchange="logicResize(this)">'+
+ `<form id="logicForm" onsubmit="logicStart(event)"><label>¿General o especial notarías?<select name="theme"><option value="general">General</option><option value="notarias" ${theme==='notarias'?'selected':''}>Especial notarías</option></select></label>`+
+ '<label>Número de jugadores<select onchange="logicResize(this)">'+
  Array.from({length:7},(_,i)=>`<option ${i+2===names.length?'selected':''}>${i+2}</option>`).join('')+
  '</select></label><datalist id="profiles">'+db.players.map(name=>'<option>'+esc(name)+'</option>').join('')+'</datalist>'+
  names.map((name,i)=>`<label>Jugador ${i+1}<input required maxlength="32" list="profiles" placeholder="Nombre o apodo" value="${esc(name).replaceAll('"','&quot;')}"></label>`).join('')+
@@ -115,7 +200,7 @@ function logicSetup(names=db.logic?.names||['','']){
 }
 function logicResize(select){
  const names=Array.from(select.form.querySelectorAll('input'),el=>el.value)
- logicSetup(Array.from({length:Number(select.value)},(_,i)=>names[i]||''))
+ logicSetup(Array.from({length:Number(select.value)},(_,i)=>names[i]||''),select.form.elements.theme.value)
 }
 function logicStart(e){
  e.preventDefault()
@@ -125,16 +210,19 @@ function logicStart(e){
  const old=db.logic
  if(old&&!old.done&&!confirm('¿Sustituir la partida en curso?'))return
  for(const name of names)if(!db.players.some(n=>key(n)===key(name)))db.players.push(name)
- const rounds=logicBank.map((deck,l)=>{
-  const available=deck.map((_,i)=>i).filter(i=>!old?.rounds[l].includes(i))
-  if(l===0&&!old)return [0,1,2,...shuffled(available.slice(3,16))].slice(0,names.length)
+ const theme=e.target.elements?.theme.value||'general'
+ const previous=(old?.theme||'general')===theme?old:null
+ const rounds=logicDeck(theme).map((deck,l)=>{
+  const available=deck.map((_,i)=>i).filter(i=>!previous?.rounds[l].includes(i))
+  if(theme==='notarias')return shuffled(available).slice(0,names.length)
+  if(l===0&&!previous)return [0,1,2,...shuffled(available.slice(3,16))].slice(0,names.length)
   // Los últimos cuatro índices son las nuevas preguntas con trampa.
   const tricks=shuffled(available.filter(i=>i>=16))
   const regular=shuffled(available.filter(i=>i<16))
   const count=Math.min(2,Math.ceil(names.length/4))
   return shuffled([...tricks.slice(0,count),...regular.slice(0,names.length-count)])
  })
- db.logic={names,rounds,turn:0,answers:[],order:shuffled([1,2,3]),done:false}
+ db.logic={theme,names,rounds,turn:0,answers:[],order:shuffled([1,2,3]),done:false}
  save()
  logicPlay()
 }
@@ -156,9 +244,9 @@ function logicPlay(){
  visit('logic')
  if(g.done)return show('¡Fin de partida!',logicBoard(g)+button('Nueva partida','logicSetup()','gold')+button('Inicio','home()'))
  const n=g.names.length,l=Math.floor(g.turn/n),i=g.turn%n
- const q=logicBank[l][g.rounds[l][i]],a=g.answers[g.turn]
+ const q=logicDeck(g.theme)[l][g.rounds[l][i]],a=g.answers[g.turn]
  const last=g.turn+1===n*logicLevels.length
- show('Turno de '+esc(g.names[i]),`<small>Ronda ${l+1} de 5 · ${logicLevels[l]}</small><div class="choice blue">${esc(q[0])}</div>`+
+ show('Turno de '+esc(g.names[i]),`<small>${g.theme==='notarias'?'Especial notarías · ':''}Ronda ${l+1} de 5 · ${logicLevels[l]}</small><div class="choice blue">${esc(q[0])}</div>`+
  (a?'<section class="'+(a===1?'mint':'pink')+'"><h2>'+(a===1?'✓ ¡Acierto!':'✗ Fallo')+'</h2><p>Tu respuesta · '+esc(q[a])+'</p>'+(a!==1?'<b>Respuesta correcta · '+esc(q[1])+'</b>':'')+'<p>'+esc(q[4])+'</p></section>'+
  button(last?'Ver clasificación final':'Pasar a '+esc(g.names[(i+1)%n]),'logicNext()','gold'):
  g.order.map(k=>button(esc(q[k]),'logicAnswer('+k+')')).join(''))+logicBoard(g))

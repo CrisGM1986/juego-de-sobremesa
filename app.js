@@ -5,18 +5,17 @@ const button=(text,action,style='')=>`<button class="${style}" onclick="${action
 const show=(title,body)=>{clearTimeout(pointingTimer);view.innerHTML=`<h1>${title}</h1>`+body;scrollTo(0,0)}
 const tile=(name,sub,action,color)=>button(name+'<small>'+sub+'</small>',action,'tile '+color)
 function home(){visit('home');
-show('¿A qué jugamos?',tile(`<svg viewBox="0 0 100 100" fill="#ffda69" stroke="#182854" stroke-width="3"><rect x="10" y="12" width="56" height="75" rx="9" transform="rotate(-12 38 50)"/><g transform="rotate(13 64 50)"><rect x="34" y="10" width="56" height="78" rx="9" fill="#ff8373"/><text x="46" y="67" font-size="54" fill="white">?</text></g></svg>¿Qué<br>prefieres?`,'500 dilemas · Sin preparar nada','modes()','hero blue')+
-tile('✴ Especial Navidad','160 preguntas para toda la mesa →',"draw('Navidad')",'mint')+
+show('¿A qué jugamos?',tile(`<svg viewBox="0 0 100 100" fill="#ffda69" stroke="#182854" stroke-width="3"><rect x="10" y="12" width="56" height="75" rx="9" transform="rotate(-12 38 50)"/><g transform="rotate(13 64 50)"><rect x="34" y="10" width="56" height="78" rx="9" fill="#ff8373"/><text x="46" y="67" font-size="54" fill="white">?</text></g></svg>¿Qué<br>prefieres?`,'530 dilemas · Sin preparar nada','modes()','hero blue')+
 tile('▲ A la cima',db.summit?'En equipo · Nivel '+(db.summit.level+1)+' de 5 →':'Preguntas en equipo · 5 niveles →','summit()','gold')+
 tile('☞ ¿Quién es más probable que…?',db.pointing&&db.pointing.phase!=='end'?'Continuar · '+db.pointing.team.length+' jugadores →':'A la de tres, ¡señalad! · Con marcador','pointing()','pink')+
-tile('◆ Lógica por turnos',db.logic?(db.logic.done?'Ver clasificación · Nueva partida':'Continuar · '+db.logic.names.length+' jugadores'):'2 a 8 jugadores · 5 rondas','logicPlay()','blue')+
+tile('◆ Lógica por turnos',db.logic?(db.logic.done?'Ver clasificación · Nueva partida':'Continuar · '+db.logic.names.length+' jugadores'):'2 a 8 jugadores · 5 rondas','logicSetup()','blue')+
 '<h2>Marcadores</h2><div class="grid">'+tile('♠ Remi','Anotar victorias','score(0)','pink')+tile('♦ Rumy','Anotar victorias','score(1)','gold')+'</div>'+tile('＋ Otro juego','Marcador universal','games()','')+button('Mis preguntas y favoritas','favorites()'))
 }
-const modesList=['Familiar','Navidad','Planes y viajes','Risas','En familia','Adultos']
+const modesList=['Familiar','Navidad','Especial notarías','Planes y viajes','Risas','En familia','Adultos']
 const all=()=>cards.concat(db.own)
-const pool=m=>all().filter(c=>m==='Familiar'?c.category!=='Adultos':c.category===m)
+const pool=m=>all().filter(c=>m==='Familiar'?!['Adultos','Especial notarías'].includes(c.category):c.category===m)
 function modes(){visit('themes');
-show('¿Qué prefieres?','<p>Leed las dos opciones. Cada persona elige una y cuenta por qué.</p>'+modesList.map((m,i)=>tile(m+(i===5?' · +18':''),pool(m).filter(c=>!db.seen.includes(c.id)).length+' disponibles'+(i===0?' · Todos los temas sin adultos':''),`draw('${m}')`,['blue','mint','gold','pink','',''][i])).join('')+button('Reiniciar sesión','resetSession()'))
+show('¿Qué prefieres?','<p>Leed las dos opciones. Cada persona elige una y cuenta por qué.</p>'+modesList.map((m,i)=>tile(m+(m==='Adultos'?' · +18':''),pool(m).filter(c=>!db.seen.includes(c.id)).length+' disponibles'+(i===0?' · Mezcla para toda la familia':''),`draw('${m}')`,['blue','mint','gold','','pink','',''][i])).join('')+button('Reiniciar sesión','resetSession()'))
 }
 function resetSession(){if(confirm('¿Volver a mezclar todas las preguntas?')){db.seen=[];save();modes()}}
 function draw(m){
