@@ -84,16 +84,16 @@ for(let level=0;level<5;level++){
  }
  assert(view.innerHTML.includes(level===4?'Habéis llegado':'Subís de nivel'))
 }
-assert.equal(new Set(cards.map(c=>c.left+c.right)).size,530)
+assert.equal(new Set(cards.map(c=>c.left+c.right)).size,541)
 assert.equal(pool('Familiar').length,420)
 assert.equal(pool('Navidad').length,160)
-assert.equal(pool('Especial notarías').length,30)
+assert.equal(pool('Especial notarías').length,41)
 home()
 assert(!view.innerHTML.includes('Navidad'))
 modes()
 assert(view.innerHTML.includes('Especial notarías'))
 assert(view.innerHTML.includes('Adultos · +18'))
-assert.equal(new Set(cards.map(c=>[c.left,c.right].sort().join('|'))).size,530)
+assert.equal(new Set(cards.map(c=>[c.left,c.right].sort().join('|'))).size,541)
 assert(cards.every(c=>c.left!==c.right&&modesList.includes(c.category)))
 assert.equal(pool('Adultos').length,80)
 db.stars=['q0','q499']

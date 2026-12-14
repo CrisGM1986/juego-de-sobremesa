@@ -11,7 +11,7 @@ function pack(category,expected,lines){
   cards.push({category,left:prefix+a,right:prefix+b,id:'v2-'+category+'-'+i})
  })
 }
-pack('Especial notarías',30,`
+pack('Especial notarías',41,`
 Preparar diez testamentos sencillos, todos iguales|Preparar una sola compraventa de esas que te quitan el sueño
 Encontrarte al cliente más pesado en la puerta nada más llegar|Recibir la llamada de tu cliente más amable justo cuando ya tienes el abrigo puesto
 Que te digan «es una preguntita» y saquen una carpeta de anillas|Que te digan «te lo he mandado todo» y sea una foto borrosa de un sobre
@@ -42,6 +42,17 @@ Pasar diciembre sin ninguna firma de última hora|Poder elegir tus vacaciones an
 Que un cliente te enseñe las fotos de la reforma de su piso|Que te cuente con todo detalle por qué no se habla con su hermana
 Que la fotocopiadora anuncie en voz alta quién la ha dejado sin papel|Que el teléfono anuncie cuántas veces ha llamado ya esa persona hoy
 Salir una hora antes el viernes y dejar una herencia complicada para el lunes|Quedarte una hora más y salir con la mesa despejada
+Explicarle a un cliente los pasos para otorgar una escritura por videoconferencia|Explicarle a un cliente por qué para su obra nueva hace falta un archivo GML con las coordenadas de la edificación
+Explicarle a un cliente qué es la cláusula Socini|Explicarle a un cliente para qué sirve el asiento de presentación
+Explicarle a un cliente qué es la nuda propiedad sin que haga el chiste («¿La nuda propiedad? ¿Y no puedo comprarla vestida?»)|Explicarle qué es el usufructo sin que te pregunte «Entonces, ¿de quién es el piso?»
+Explicarle a un cliente la diferencia entre el Catastro y el Registro de la Propiedad|Explicarle por qué su casa tiene más metros en el Catastro que en la escritura
+Explicarle a un cliente qué es una carga registral cuando te dice que el piso se vende sin muebles|Explicarle qué es una servidumbre de paso cuando te dice que en su casa no tiene servicio
+Explicarle a un cliente la diferencia entre pagar la última cuota de la hipoteca y cancelarla en el Registro|Explicarle a un cliente por qué el banco le ha dado un certificado de deuda cero si él ya sabe que no debe nada
+Explicarle a una pareja qué son las capitulaciones matrimoniales en plena luna de miel|Explicarle a tu familia qué es la legítima en plena cena de Nochebuena
+Explicarle por teléfono a un cliente dónde encontrar el CSV de su copia electrónica|Guiarlo para que encienda la cámara mientras te insiste en que él a ti te ve perfectamente
+Explicarle a un cliente qué significa comprar una cuota indivisa|Explicarle a su hermano por qué en la copia de escritura no pone su nombre
+Explicarle a un cliente la diferencia entre una copia simple y una autorizada|Explicarle qué es la matriz y por qué no se la puede llevar
+Explicarle a un cliente por qué los números de folios de la copia no coinciden con los de la matriz|Explicarle por qué no salen sus firmas en la copia
 `)
 pack('Navidad',160,`
 Que|nadie toque el móvil en toda la noche|todos estén pendientes del móvil toda la noche

@@ -5,7 +5,7 @@ const button=(text,action,style='')=>`<button class="${style}" onclick="${action
 const show=(title,body)=>{clearTimeout(pointingTimer);view.innerHTML=`<h1>${title}</h1>`+body;scrollTo(0,0)}
 const tile=(name,sub,action,color)=>button(name+'<small>'+sub+'</small>',action,'tile '+color)
 function home(){visit('home');
-show('¿A qué jugamos?',tile(`<svg viewBox="0 0 100 100" fill="#ffda69" stroke="#182854" stroke-width="3"><rect x="10" y="12" width="56" height="75" rx="9" transform="rotate(-12 38 50)"/><g transform="rotate(13 64 50)"><rect x="34" y="10" width="56" height="78" rx="9" fill="#ff8373"/><text x="46" y="67" font-size="54" fill="white">?</text></g></svg>¿Qué<br>prefieres?`,'530 dilemas · Sin preparar nada','modes()','hero blue')+
+show('¿A qué jugamos?',tile(`<svg viewBox="0 0 100 100" fill="#ffda69" stroke="#182854" stroke-width="3"><rect x="10" y="12" width="56" height="75" rx="9" transform="rotate(-12 38 50)"/><g transform="rotate(13 64 50)"><rect x="34" y="10" width="56" height="78" rx="9" fill="#ff8373"/><text x="46" y="67" font-size="54" fill="white">?</text></g></svg>¿Qué<br>prefieres?`,'541 dilemas · Sin preparar nada','modes()','hero blue')+
 tile('▲ A la cima',db.summit?'En equipo · Nivel '+(db.summit.level+1)+' de 5 →':'Preguntas en equipo · 5 niveles →','summit()','gold')+
 tile('☞ ¿Quién es más probable que…?',db.pointing&&db.pointing.phase!=='end'?'Continuar · '+db.pointing.team.length+' jugadores →':'A la de tres, ¡señalad! · Con marcador','pointing()','pink')+
 tile('◆ Lógica por turnos',db.logic?(db.logic.done?'Ver clasificación · Nueva partida':'Continuar · '+db.logic.names.length+' jugadores'):'2 a 8 jugadores · 5 rondas','logicSetup()','blue')+
