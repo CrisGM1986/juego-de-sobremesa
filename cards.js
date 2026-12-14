@@ -329,26 +329,26 @@ Aplaudir en el único silencio de la obra|Reírte a carcajadas en la escena más
 Entrar en una fiesta equivocada y comer algo|Entrar en otra boda y salir en la foto de grupo
 Sentarte en el coche equivocado|Intentar abrir con tu llave la puerta del vecino
 Gritar «¡ya voy!» al timbre de la tele|Decir «gracias» al cajero automático
-Mandar un audio imitando a alguien justo a esa persona|Mandarle una captura de su propio mensaje con tu comentario
+Mandar al grupo del cole un audio ensayando tu maullido|Mandar al grupo de vecinos un vídeo enseñando a tu perro a cantar
 Enviar un corazón al grupo de vecinos por error|Responder con una carcajada a un aviso serio del colegio
 Grabar un audio de cinco minutos sin sonido|Enviar cinco minutos de ruido de bolsillo sin querer
 Que suene tu nota de voz cantando en el autobús|Que se conecte tu karaoke al altavoz del vecino
 Que el corrector cambie «un saludo» por «un salmón»|Que cambie «te espero» por «te espío»
 Hacer una videollamada con un filtro de patata que no sabes quitar|Hacerla con el fondo de playa al revés
 Saludar a la cámara apagada durante un minuto|Hablar con el micrófono silenciado hasta que termines tu discurso
-Que tu familia se ponga a bailar detrás de ti en una videollamada|Que se oiga a tu padre preguntando dónde están sus calzoncillos
+Que tu familia se ponga a bailar detrás de ti en una videollamada|Que se oiga a tu padre preguntando quién ha metido el mando en la nevera
 Dar un me gusta a una foto de hace ocho años sin querer|Mandar una solicitud de amistad y retirarla tres veces por nervios
 Llevar una semana una foto borrosa de perfil|Dejar que tus primos elijan tu foto de perfil del domingo
 Salir a la calle con dos zapatos distintos|Pasar el día con la camiseta del revés y la etiqueta fuera
 Llegar al trabajo en zapatillas de casa|Llegar a una excursión con zapatos de boda
 Llevar pegada la etiqueta de la talla todo el día|Llevar una pegatina de plátano en la frente toda la mañana
 Descubrir en las fotos que tenías perejil entre los dientes|Descubrir que llevabas bigote de chocolate desde el desayuno
-Que se te rompa la cremallera al sentarte|Que se te enganche la ropa en el pomo al salir con estilo
+Que se te abra la mochila y salgan rodando seis mandarinas|Que se te enganche la ropa en el pomo al salir con estilo
 Llegar de etiqueta a una barbacoa|Llegar en chándal a una cena de gala
 Ser el único disfrazado de la fiesta|Ser el único que no entendió que había que disfrazarse
 Ir de plátano en una carrera popular|Ir de pollo en un desfile del barrio
 Ponerte una peluca que se mueve cada vez que asientes|Llevar un bigote postizo que se despega cada vez que hablas
-Llevar calcetines con tu cara|Llevar una camiseta con tu peor foto de carné
+Llevar calcetines con tu cara|Llevar una camiseta con tu foto de carné con bigote pintado
 Pedir una pizza hablando como un comentarista deportivo|Pedirla con la solemnidad de una entrega de premios
 Leer la lista de la compra como una noticia urgente|Leerla como una declaración de amor
 Explicar cómo se fríe un huevo como un entrenador en el descanso|Explicarlo como si presentaras un documental histórico
@@ -371,14 +371,14 @@ Hacer una coreografía con la escoba|Bailar un vals con un abrigo en una percha
 Abrir el baile de una boda sin saber bailar|Cerrar la pista cuando ya están recogiendo las mesas
 Hacer una foto de grupo justo cuando todos saltan menos tú|Ser el único que salta porque los demás te han gastado una broma
 Posar para una foto sin saber que es un vídeo|Hablarle un minuto al móvil en modo foto
-Recrear tu foto de bebé más graciosa|Recrear tu peor foto de colegio
+Recrear tu foto de bebé más graciosa|Recrear la foto de clase con tus peluches de compañeros
 Enseñar tu primer peinado elegido por ti|Enseñar el conjunto del que más presumías de adolescente
 Que te dibujen en un minuto sin mirar el papel|Que te retraten de memoria tus sobrinos
 Hacer una foto de carné recién levantado|Hacerla justo después de un día de playa con viento
 Salir al fondo de un reportaje comiendo a dos carrillos|Salir al fondo intentando esquivar la cámara
 Que te pillen ensayando sonrisas en el ascensor|Que te pillen practicando una discusión frente al espejo
 Ver a cámara lenta cómo bailas|Escuchar a velocidad normal cómo cantas en la ducha
-Que tu momento más torpe quede en una foto familiar|Que tu familia lo represente en cada reunión
+Que toda la familia copie tu pose en la foto de grupo|Que todos poséis como el perro de la casa
 Intentar comer espaguetis con cuchara|Intentar comer guisantes con palillos
 Pelar una mandarina con manoplas|Abrir un caramelo con guantes de cocina
 Montar un bocadillo siguiendo instrucciones con los ojos cerrados|Dar instrucciones a alguien que cree saberlo todo sobre bocadillos
@@ -417,7 +417,7 @@ Buscar las gafas mientras las llevas puestas|Llamar desde el móvil para decir q
 Intentar pagar con el carné de la biblioteca|Intentar entrar en casa con el mando del coche
 Reírte antes de llegar al final de tu chiste|Tener que explicar el chiste después de contarlo
 Tropezar al entrar en un escenario y convertirlo en baile|Equivocarte de salida y tener que cruzar el escenario otra vez
-Que te pongan un apodo por una caída memorable|Que te conozcan por una palabra que pronunciaste mal una vez
+Que tu apodo de superhéroe lo elija tu primo pequeño|Que tu grito de batalla lo invente tu abuela
 Ser quien siempre hace reír sin querer|Ser quien prepara las bromas y nunca aguanta la risa
 `)
 pack('En familia',60,`
@@ -482,86 +482,168 @@ Cuidar por turnos un huerto familiar|Encargar a cada persona una planta y compar
 Inventar una tradición para el primer día de vacaciones|Preparar una despedida especial para el último día
 Ser quien organiza las reuniones familiares|Ser quien documenta cada reunión para el álbum
 `)
-pack('Adultos',80,`
-Que tu primera cita traiga una lista de preguntas|Que se pase la cita hablando de su ex
-Tener una primera cita desayunando a las ocho|Tenerla cenando a las once de un martes
-Quedar con alguien elegido por tu madre|Quedar con alguien elegido por tus compañeros de trabajo
-No reconocer a tu cita porque usa fotos de hace diez años|Que tu cita pase tres veces por delante de ti sin reconocerte
-Que en la primera cita te pregunten cuánto ganas|Que te pregunten cuántos hijos quieres tener
-Pedir una segunda cita y recibir un no en persona|Enviar un mensaje y quedarte tres días en visto
-Encontrarte a tu ex en una primera cita|Encontrarte a tus padres en la mesa de al lado
-Que tu cita pida probar tu plato sin conocerte|Que pida por ti sin preguntarte
-Que tu cita calcule la cuenta al céntimo|Que insista en invitarte y recuerde el precio toda la noche
-Terminar una mala cita a los veinte minutos diciendo la verdad|Aguantar hasta el postre por educación
-Declararte en persona con riesgo de quedarte en blanco|Mandar un audio y esperar a que aparezca el doble tic azul
-Que te pidan matrimonio delante de todo el estadio|Que te lo pidan en casa en pijama mientras recoges la cocina
-Organizar una boda pequeña y un viaje largo|Invitar a doscientas personas y pasar la luna de miel en casa
-Que en tu boda lea el discurso tu ex más cordial|Que lo lea tu amigo con menos filtro sin haberlo preparado
-Invitar a tu boda a todos los compañeros de trabajo|Invitar solo a dos y explicar el criterio el lunes
-Pasar el primer aniversario donde os conocisteis|Volver al sitio de vuestra primera discusión y reíros de ella
-Que tu pareja recuerde cada aniversario y espere sorpresas|Que nunca recuerde las fechas pero improvise planes a menudo
-Recibir flores en la oficina con una nota romántica|Recibir una serenata en el portal delante de los vecinos
-Que tu pareja cuente en una cena cómo os conocisteis sin omitir nada|Que enseñe la primera conversación con tu permiso
-Saber qué pensó tu pareja al verte por primera vez|Saber qué dijeron sus amigos después de conocerte
-Vivir en pareja con habitaciones separadas|Compartir cama con horarios de sueño opuestos
-Tener un baño para cada uno|Tener un despacho para cada uno
-Compartir una cuenta para todos los gastos|Mantener cuentas separadas y revisar juntos las facturas cada mes
-Repartir los gastos comunes a medias|Repartirlos en proporción a los ingresos
-Delegar todas las compras de casa en tu pareja|Elegirlas tú con un presupuesto fijo y dar cuentas cada mes
-Que tu pareja deje todo a medio ordenar|Que lo ordene todo y nunca encuentres tus cosas
-Discutir las diferencias en el momento aunque lleguéis tarde|Esperar a la noche con el enfado pendiente
-Que tu pareja te diga que tu ropa te queda fatal antes de salir|Que te lo diga al ver las fotos al día siguiente
-Pasar cada domingo con la familia política|Pasar las vacaciones de verano enteras con ella
-Vivir gratis un año con tus suegros|Pagar alquiler por un estudio donde apenas cabe la cama
-Quedar a tomar café con tu ex para aclarar lo pendiente|Devolveros las cosas por mensajero y cerrar el tema
-Encontrarte a tu ex en el gimnasio cada mañana|Coincidir en todas las cenas de tu grupo de amigos
-Descubrir que tu mejor amigo sale con tu ex|Descubrir que tu ex se ha hecho íntimo de tus padres
-Recibir un mensaje de tu ex a las tres de la mañana|Enviar por error a tu ex un mensaje destinado al grupo de amigos
-Contar la peor excusa que has usado para no quedar|Escuchar la peor que han usado contigo
-Leer en voz alta tu antigua descripción de una app de citas|Enseñar las fotos que elegiste para ligar
-Mostrar tu último mensaje de ligoteo enviado|Leer una carta de amor que escribiste de adolescente
-Que te pillen ensayando cómo pedir una cita|Que tus amigos oigan cómo te rechazan por el manos libres
-Descubrir que eras la segunda opción para una cita|Tener que reconocer que improvisaste la cita tras otro plantón
-Que alguien con quien has ligado sea tu nuevo vecino|Que sea quien va a impartir tu próximo curso
-Trabajar cuatro días de diez horas|Trabajar cinco días de ocho horas
-Cobrar un 20 % más y trabajar todos los sábados|Conservar tu sueldo y tener los viernes por la tarde libres
-Teletrabajar siempre en un piso pequeño|Ir cada día a una oficina amplia a una hora de casa
-Tener un jefe que revisa hasta las comas|Tener uno que solo aparece cuando algo sale mal
-Compartir despacho con quien habla por teléfono a gritos|Compartirlo con quien comenta en directo todo lo que hace
-Hacer una presentación improvisada ante dirección|Responder a preguntas de clientes durante una hora sin guion
-Descubrir que has enviado tu queja al jefe|Descubrir que el jefe estaba detrás mientras la contabas
-Que en una reunión se vea tu búsqueda de otros empleos|Que se vea tu cálculo de días para jubilarte
-Llamar a tu jefe por el mote de la oficina|Despedirte de él con un «te quiero» por costumbre
-Pedir una subida de sueldo en persona|Negociarla por correo con copia a dirección
-Saber cuánto cobra todo tu equipo|Conocer el presupuesto real de tu próxima subida
-Ser quien despide a un amigo de un proyecto|Ser quien le comunica que han elegido tu propuesta en lugar de la suya
-Aceptar un ascenso y dirigir a tus amigos|Seguir en tu puesto y que te dirija tu mejor amigo
-Ser autónomo con ingresos variables y horario libre|Tener una nómina fija con turnos que cambian cada semana
-Cambiar de profesión y volver a ser principiante|Seguir diez años en un trabajo que ya dominas de memoria
-Hacer el viaje de trabajo con tu jefe en coche|Compartir habitación de hotel con un compañero que ronca
-Organizar la cena de empresa con poco presupuesto|Encargarte del karaoke después de la cena y abrir la actuación
-Ir a una comida de empresa un domingo|Ir a una cena de empresa un martes y madrugar el miércoles
-Que te recuerden por tu baile en la cena de empresa|Que repitan durante un año tu desafortunado brindis
-Jubilarte antes con menos dinero para viajar|Trabajar cinco años más y dedicar ese extra a recorrer el mundo
-Comprar una casa que necesita reforma en tu barrio|Mudarte a una casa lista para entrar en un pueblo lejano
-Vivir de alquiler con libertad para mudarte|Comprar un piso y quedarte veinte años en la misma ciudad
-Pagar por vivir a solas sin poder salir a cenar|Compartir piso y salir todos los fines de semana
-Tener unos vecinos que oyen todas tus conversaciones|Oír tú cada discusión de los vecinos
-Ser presidente de la comunidad un año|Encargarte de mediar en una única disputa por el aparcamiento
-Prestar dinero a un amigo y tener que recordárselo|Pedirle dinero y contarle por qué te hace falta
-Reclamar tres euros que te deben desde hace meses|Dejar pasar la deuda y seguir acordándote cada vez que os veis
-Dividir la cuenta a partes iguales cuando solo has tomado ensalada|Pedir que cada uno pague lo suyo ante doce personas
-Confesar cuánto gastaste en tu último capricho|Sumar en voz alta cuánto pagas al año en suscripciones que no usas
-Renunciar un año a pedir comida a domicilio|Renunciar un año a comprar ropa nueva
-Decirle a un amigo que su pareja te cae mal cuando te pregunta|Seguir aceptando planes de cuatro y disimular
-Contarle a alguien que no te apetece ir a su boda|Asistir y gastar el presupuesto de tus vacaciones
-Ser quien siempre adelanta el dinero de los viajes|Ser quien tiene que perseguir a todos para confirmar fechas
-Que tu grupo organice tu despedida sin consultarte|Organizar tú la despedida y negociar cada gasto con quince personas
-Ir a una reunión de antiguos alumnos con tu primer amor|Ir con quien se sabía todos tus secretos y lleva años sin verte
-Explicar a tus amigos por qué silenciaste el grupo|Explicar por qué tienes otro grupo con solo tres de ellos
-Que te llamen al momento después de rechazar un plan por mensaje|Que te encuentren esa noche en el bar de al lado
-Contar la mentira más absurda de tu currículum|Contar la mayor exageración que has usado para impresionar a alguien
-Que tus amigos describan tu peor manía al convivir|Que tu familia describa tu peor defecto al discutir
-Pedir a la mesa que te diga en qué has cambiado para bien|Preguntar qué costumbre tuya llevan años deseando que cambies
+pack('Camarer@s',30,`
+Que una mesa de doce te pida doce cuentas separadas|Que paguen juntos y te den doce tarjetas
+Llevar una terraza enorme a la sombra|Llevar un salón pequeño con tres cumpleaños a la vez
+Que te pidan «lo de siempre» en tu primer día|Que te digan «lo mismo que él» cuando ya se ha ido
+Entrar a las seis para dar desayunos|Salir a las dos después de servir copas
+Que cada vez que vuelvas a la mesa alguien pida otra bebida|Que te pidan todas de golpe y luego se cambien de sitio
+Servir una boda en la que conoces a todo el mundo|Servir la cena de empresa de tu antiguo trabajo
+Que la cafetera tarde el doble en hora punta|Que el lavavajillas tarde el doble al cierre
+Llevar una mesa que te llama a silbidos|Llevar una mesa que te llama «jefe» cada dos minutos
+Que se acabe el pan en plena hora de desayunos|Que se acabe el hielo en plena tarde de agosto
+Aprenderte veinte cervezas artesanas para recomendarlas|Aprenderte la carta de vinos y con qué plato va cada uno
+Que la cocina toque el timbre cada diez segundos|Que tengas que asomarte cada minuto a ver si ha salido algo
+Recoger una terraza llena de confeti|Limpiar una barra entera de vasos con azúcar en el borde
+Que te toque cantar el cumpleaños feliz en cada celebración|Que te toque hacer la foto de grupo con cinco móviles distintos
+Trabajar con alguien que vuela pero nunca repone nada|Trabajar con alguien que lo deja todo perfecto pero siempre va con retraso
+Que te fallen los pedidos por pantalla y tengas que tirar de libreta|Que se borren los números de las mesas el día que llega un refuerzo
+Que te pidan un café «ni frío ni caliente» y te lo devuelvan dos veces|Que te pidan una caña con la espuma «justo hasta aquí» en cada ronda
+Compartir las propinas de toda la semana entre todos|Quedarte con las de tus mesas aunque te toque la zona más tranquila
+Que una reserva de veinte se presente con ocho más|Que lleguen solo ocho después de haber juntado medio salón
+Hacer todos los bocadillos del descanso de un partido|Tirar todas las cañas del descanso
+Que una mesa te cuente su vida mientras esperas la comanda|Que sigan debatiendo qué compartir cada vez que te acercas
+Tener la cocina en otra planta|Tener la terraza al otro lado de una plaza
+Que se rompa el sacacorchos delante de quien ha elegido el vino|Que el corcho del cava salga disparado en mitad de un discurso
+Dar el menú de memoria en tres idiomas|Explicar en el tuyo los quince platos fuera de carta a cada mesa
+Cerrar siempre la caja|Hacer siempre el inventario de bebidas
+Que tu familia venga a cenar y te dé consejos mientras trabajas|Que venga tu grupo de amigos y te pida que les cueles una tapa
+Que te dejen una buena reseña con el nombre de tu compañero|Que te nombren en una queja por el precio del agua
+Servir una mesa de niños que solo quieren hablar contigo|Servir una de adultos que piden por los niños y se contradicen
+Librar todos los domingos y trabajar cada sábado hasta el cierre|Librar los sábados y abrir cada domingo
+Que te pidan la cuenta cuando ya tienes los postres en la mano|Que pidan otra ronda cuando ya has cobrado y recogido la mesa
+Ser quien avisa de que la cocina ha cerrado|Ser quien pide a la última mesa que deje libre la terraza
+`)
+
+pack('Maestr@s',30,`
+Que se atasque la fotocopiadora antes del examen|Que la pantalla se quede en negro el día que traes un vídeo
+Dar clase después del recreo con una avispa en el aula|Dar clase antes de una excursión con el autobús ya en la puerta
+Corregir veinticinco redacciones sobre el mismo tema|Descifrar veinticinco problemas con todas las cuentas en los márgenes
+Que te llamen «mamá» o «papá» delante de toda la clase|Llamar a un alumno por el nombre de su hermano todo el trimestre y enterarte en junio
+Hacer guardia de patio todos los lunes|Vigilar el comedor todos los viernes
+Organizar el baile de fin de curso|Montar el decorado y conseguir los disfraces
+Que te pregunten «¿esto entra?» tras cada explicación|Que te pregunten «¿con boli o con lápiz?» tras cada instrucción
+Tener un aula enorme con mucho eco|Tener una pequeña donde mover las mesas sea un puzle
+Que la clase descubra cómo eras de adolescente en una foto|Que descubra tu canal de karaoke
+Recibir diez mensajes de familias por el mismo malentendido|Explicarlo en una reunión con todas a la vez
+Hacer una salida al museo con dos grupos juntos|Hacer una ruta por el campo con tu clase y barro hasta los tobillos
+Que todos levanten la mano para contar una anécdota|Que nadie la levante cuando pides un ejemplo
+Preparar un proyecto con materiales reciclados que tienes que reunir tú|Preparar uno digital y gestionar las contraseñas de toda la clase
+Que te observen justo el día que improvisas|Que te graben una clase preparada y la vean en el claustro
+Que el alumnado elija los grupos para todo el curso|Elegirlos tú y escuchar las reclamaciones cada lunes
+Tener una tutoría difícil a primera hora|Tenerla al acabar las clases y pasar la mañana pensando en ella
+Explicar fracciones con una pizza que todos quieren comer|Explicar medidas con agua que acaba por todas las mesas
+Hacer que se pongan de acuerdo para elegir una canción|Hacer que se repartan los papeles de una obra con un solo protagonista
+Que te toque el aula junto a la pista de fútbol|Que te toque la de encima de la sala de música
+Recibir una taza con tu cara cada junio|Recibir una camiseta firmada y tener que estrenarla en la fiesta
+Que alguien encuentre una falta en tu nota a las familias|Que alguien encuentre dos respuestas correctas en tu examen tipo test
+Dar todas las áreas a un mismo grupo|Dar tu asignatura favorita a seis grupos distintos
+Que falten tres piezas del juego que acabas de explicar|Que tengas que inventar tres papeles más en pleno ensayo
+Organizar la biblioteca de aula con libros sin clasificar|Ordenar el armario de plástica después del carnaval
+Que un alumno te corrija con razón delante de la clase|Que te cite palabra por palabra para librarse de los deberes
+Tener el recreo dentro del aula por lluvia toda la semana|Salir al patio y dedicar la vuelta a localizar abrigos perdidos
+Que las notas se tengan que cerrar el lunes a primera hora|Que la evaluación se alargue hasta el viernes por la tarde
+Enseñar a atarse los cordones a toda la clase|Enseñarles a guardar los mapas plegados como estaban
+Que tu clase invente un apodo cariñoso que use todo el colegio|Que imiten tu frase más repetida en la función de Navidad
+Volver a tener a tu primera clase durante un día|Reunirte con esa misma clase cuando todos tengan treinta años
+`)
+
+pack('Jubilad@s',30,`
+Hacer el viaje que siempre aplazaste durante un mes|Usar ese dinero para una escapada cada dos meses durante un año
+Que te organicen una fiesta sorpresa de jubilación con discursos|Que te toque despedirte con un discurso improvisado delante de todos
+Desayunar cada día con la misma pandilla a las ocho|Desayunar cuando te apetezca aunque a veces ya se hayan ido
+Volver a tu antiguo trabajo un día para ver qué ha cambiado|Recibir a quien te sustituyó y que te cuente todo sin filtros
+Pasar el invierno en la costa lejos de tu gente|Quedarte cerca de los tuyos y pasar allí solo una semana en agosto
+Aprender por fin a tocar ese instrumento que te gusta|Volver a practicar una afición que dejaste por falta de tiempo
+Que te regalen un abono de teatro para dos con fechas fijas|Que te regalen la mitad de entradas y poder elegir obra y día
+Cuidar de tus nietos una tarde fija por semana|Quedártelos un fin de semana entero al mes
+Hacer el Camino de Santiago por etapas con tus amigos|Hacerlo de una vez con un grupo que conocerás al salir
+Que en casa den por hecho que ahora cocinas tú a diario|Que todo el mundo cuente contigo para recoger paquetes y atender reparaciones
+Tener un huerto que te da trabajo cada mañana|Apuntarte a una cooperativa y cultivar entre varios lo que decida el grupo
+Ir de viaje organizado con todo pagado y despertador a las seis|Pagar tú el viaje y no mirar el reloj en toda la semana
+Conservar tu horario de madrugar y tener la tarde libre|Trasnochar a diario y perderte los planes de primera hora
+Celebrar cada aniversario de tu jubilación con tus antiguos compañeros|Celebrarlo con alguien que nunca haya oído una sola historia del trabajo
+Poner nombres y fechas a todas las fotos familiares|Grabar las historias familiares para que las escuchen las siguientes generaciones
+Que tu pareja se jubile el mismo día que tú|Tener un año para hacer tus propios planes antes de que se jubile
+Entrar en una comparsa con ensayos tres noches por semana|Apuntarte a un coro que actúa todos los domingos por la mañana
+Tener un piso más pequeño en el centro y llegar andando a todo|Tener una casa grande en las afueras donde reunir a toda la familia
+Invitar a comer a toda la familia cada domingo y elegir tú el menú|Comer cada domingo en una casa distinta y que siempre te toque llevar el postre
+Dar clases de lo que aprendiste en tu oficio|Volver a la universidad para estudiar algo totalmente distinto
+Que te pidan consejo en tu antiguo trabajo cada viernes|Que cambien todo lo que organizaste en cuanto cierres la puerta
+Jugar al dominó con quien tarda cinco minutos en poner ficha|Jugar con quien recuerda cada fallo tuyo desde hace veinte años
+Quedarte con tu plaza de siempre en el camping|Probar un destino nuevo cada verano sin conocer a nadie
+Organizar las excursiones de la asociación|Llevar las cuentas y cobrar las cuotas
+Tener las mañanas llenas de actividades que te encantan|Levantarte sin un solo compromiso y decidir sobre la marcha
+Recuperar un día de vacaciones de tu infancia|Revivir tu primer lunes sin tener que ir a trabajar
+Que te inviten a un crucero con camarote compartido con alguien desconocido|Pagar medio crucero por tener camarote individual
+Hacerte una foto en todos los pueblos de tu provincia|Conocer a fondo una ciudad extranjera viviendo allí tres meses
+Ser quien enseña a los más jóvenes las recetas de casa|Ser quien prueba sus versiones y da el veredicto en la comida familiar
+Que te devuelvan en días libres todas las horas extra para disfrutarlas a los treinta|Que te paguen ahora esas horas para gastarlas en lo que quieras
+`)
+
+pack('Albañiles',30,`
+Subir cada mañana a un quinto sin ascensor con el material ya arriba|Trabajar en un bajo donde hay que despejar el local cada mañana
+Alicatar un baño diminuto con siete esquinas|Alicatar una cocina enorme con una pared llena de enchufes
+Que el cliente te mire trabajar toda la mañana|Que venga solo al final y te diga que lo quería al revés
+Reformar la casa de tu cuñado con toda la familia opinando|Reformar la tuya a ratos después de trabajar
+Que falten dos baldosas de un modelo descatalogado|Que llegue la última caja en un tono ligeramente distinto
+Trabajar en una casa habitada moviendo muebles de un lado a otro|Trabajar en una vacía donde aún no han dado de alta el agua
+Replantear un suelo con dibujos que tienen que casar entre habitaciones|Colocar un suelo liso en una casa sin dos paredes paralelas
+Que el fontanero necesite abrir la pared que acabas de cerrar|Que el electricista pida mover seis cajas que ya has recibido
+Desayunar de bocadillo en la obra y salir antes|Ir al bar con la cuadrilla y recuperar el rato por la tarde
+Que te toque limpiar la hormigonera al final del día|Que te toque dejar impecable el portal de la comunidad
+Dar presupuesto para una reforma sin poder levantar el suelo hasta empezar|Cobrar por horas y justificar cada rato al propietario
+Que el vecino de abajo te pregunte a diario cuándo terminas|Que el de arriba baje a pedirte «un arreglito de cinco minutos» cada mañana
+Enlucir el techo de un pasillo larguísimo|Rematar a mano todos los huecos de una pared con ventanas pequeñas
+Que te cambien el ancho de la puerta con el tabique recién hecho|Que te cambien la altura de una hornacina con el baño a medio alicatar
+Ir a buscar material y perder la mañana en el almacén|Quedarte en la obra y descargarlo todo cuando llegue
+Trabajar con alguien que siempre se lleva tu lápiz|Trabajar con alguien que deja el metro en otra habitación cada vez que lo usa
+Hacer una barbacoa de obra para un amigo que te manda ideas a diario|Hacer un banco de jardín para un familiar que improvisa las medidas sobre la marcha
+Colocar rodapiés en una casa con veinte puertas|Rejuntar un patio entero de baldosa pequeña
+Que aparezca una segunda capa de azulejos al picar el baño|Que debajo de la moqueta haya pegamento hasta en los rincones
+Trabajar todo el verano en un patio a la sombra|Trabajar todo el invierno en una casa sin calefacción
+Que el encargado te dicte todas las medidas de golpe por teléfono|Que el cliente señale con la mano y diga «más o menos por aquí»
+Tener la obra a cinco minutos de casa y cambiar de cuadrilla cada semana|Hacer una hora de camino con la cuadrilla de siempre
+Restaurar una fachada antigua respetando cada detalle|Levantar desde cero una casa con todos los muros curvos
+Que la radio de la obra solo pille tertulias|Que tu compañero ponga la misma lista de diez canciones cada día
+Hacer todos los remates que dejó pendientes otra cuadrilla|Volver un mes después a repasar los tuyos con el cliente y una linterna
+Que te pidan conservar intactos los azulejos que vas a quitar|Que te pidan aprovechar todas las puertas viejas en los huecos nuevos
+Coordinar a cuatro oficios en un piso pequeño|Organizar las entregas de tres obras en la misma calle
+Que te avisen de que el camión llega una hora antes de abrir la obra|Que llegue justo cuando ya te has cambiado para irte
+Hacer una escalera de ladrillo visto|Hacer un arco de ladrillo visto sobre la entrada
+Que al enseñar tu mejor obra solo se fijen en el color de la pintura|Que feliciten al dueño por una solución que se te ocurrió a ti
+`)
+
+pack('Autobuseros',30,`
+Hacer la primera salida cuando aún no han puesto las calles|Hacer el último servicio un sábado de feria
+Conducir una línea corta con una parada cada dos calles|Conducir una línea larga con media hora de autovía entre pueblos
+Que te pregunten veinte veces si vas al centro|Que te pidan que avises a diez personas en diez paradas distintas
+Que suba una excursión escolar con flautas|Que suba una peña de vuelta del partido con un bombo
+Tener turno partido con tres horas libres cerca de casa|Tener turno seguido y acabar justo en hora punta
+Llevar siempre el mismo autobús en líneas distintas|Hacer siempre la misma línea con un autobús diferente cada día
+Que te paguen el primer billete del día con un billete grande|Que te lo paguen contando monedas de cinco céntimos una a una
+Que el sistema anuncie las paradas con una de retraso|Tener que anunciarlas tú por el micrófono durante todo el turno
+Hacer la línea del aeropuerto con el maletero a rebosar|Hacer la de la playa y acabar con arena hasta en el asiento
+Que te toque explicar un desvío por obras en cada parada|Que te toque explicar una nueva tarifa a cada viajero
+Que todos se queden junto a la puerta de entrada con el fondo vacío|Que todos quieran bajar por delante cuando hay cola para subir
+Conducir el autobús de tu antiguo colegio|Llevar de excursión a todos tus vecinos con tu madre en primera fila
+Que te toque una cabecera con buen café y cinco minutos de descanso|Que te toque una sin bar y con veinte minutos libres
+Que un viajero te vaya indicando por dónde ir en tu línea de siempre|Que dos discutan a tu lado sobre el atajo que deberías haber tomado
+Que te pidan bajar «aquí mismo» entre dos paradas|Que te pidan esperar «un minutito» a alguien que aún está en casa
+Hacer una ruta de montaña con curvas y vistas espectaculares|Hacer una ruta por una recta interminable entre campos de cultivo
+Que se llene el autobús de gente con paraguas chorreando|Que se llene de gente con bolsas del mercado que no caben bajo el asiento
+Que el letrero frontal se quede en «Fuera de servicio» al empezar|Que siga poniendo «Centro» cuando vuelves vacío a cocheras
+Tener que buscar al dueño de una tarta de tres pisos olvidada|Tener que entregar en objetos perdidos un contrabajo
+Que el mismo pasajero te cuente cada mañana el capítulo de su serie|Que te destripe cada lunes el partido que tienes grabado
+Que tu relevo llegue siempre diez minutos tarde|Que tu relevo llegue media hora antes y se siente detrás de ti a comentar la jugada
+Pasar por la puerta de tu casa seis veces sin poder parar|Acabar el turno en la otra punta de la ciudad y volver en dos autobuses
+Que una carrera popular te cambie el recorrido cada domingo|Que un mercadillo te obligue a dar un rodeo todos los martes y jueves
+Que te pidan indicaciones usando nombres antiguos de las calles|Que te enseñen una foto de una plaza y te pregunten dónde se bajan
+Llevar a una boda a invitados que van cantando todo el camino|Recogerlos de madrugada y esperar a que encuentren al último primo
+Que a cada parada te digan que hace frío delante|Que desde el fondo te pidan a gritos que subas el aire
+Estrenar una línea y ayudar a decidir dónde poner las paradas|Heredar una línea donde hasta los pasajeros se saben tus horarios
+Que te reconozcan de paisano y te pregunten a qué hora pasa el próximo|Que te saluden por tu nombre a diario y no saber cómo se llama nadie
+Coincidir con todos los semáforos en rojo en una avenida vacía|Pillarlos en verde y tener que parar en todas las marquesinas
+Que el último día antes de jubilarte te despidan por megafonía en la estación|Que los habituales te esperen en la última parada con una pancarta
 `)
 

@@ -37,13 +37,6 @@ Hacer un viaje sin conocer el destino/Recorrer el país en autocaravana/Acampar 
 Elegir siempre la película/Decidir el menú del domingo/Elegir la música del coche/Organizar las vacaciones/Inventar las reglas de un juego familiar|Librarte de recoger la mesa un año/Recibir el desayuno en la cama cada sábado/Tener mando a distancia para apagar las discusiones/Conseguir una hora extra de fin de semana
 Heredar las recetas de la familia/Guardar todos los álbumes de fotos/Conocer la historia de tu apellido/Escuchar las travesuras de tus abuelos/Ver un vídeo del día en que naciste|Grabar un mensaje para dentro de veinte años/Escribir un libro de anécdotas familiares/Inventar un escudo familiar/Plantar un árbol con cada generación
 `)
-pack('Adultos',`
-Leer en alto tu último chat de ligoteo/Enseñar tu historial de búsquedas de ayer/Confesar tu peor excusa para cancelar una cita/Contar tu mayor mentira en una entrevista/Revelar a quién has silenciado en el móvil|Dejar que la mesa elija tu foto de perfil una semana/Recibir una crítica sincera de tu ex/Mostrar tu último selfi descartado/Explicar tu compra más absurda del año
-Coincidir con tu ex en una cita a ciegas/Descubrir que tu cita viene con su madre/Llamar a tu cita por el nombre de tu ex/Quedarte sin conversación antes del primer plato/Que tu cita te pida una valoración por escrito|Pasar un fin de semana con tus antiguos ligues/Dejar que tu familia organice tu próxima cita/Ver tus mensajes románticos de adolescente en pantalla grande/Participar en un concurso de citas televisado
-Cobrar el doble trabajando cada sábado/Jubilarte diez años antes con la mitad de ingresos/Ser tu propio jefe sin vacaciones garantizadas/Trabajar cuatro días sin posibilidad de ascenso/Cambiar de profesión cada cinco años|Vivir sin pagar alquiler en casa de tus suegros/Compartir piso con tu jefe a cambio de viajar gratis/Ganar la lotería y tener que contárselo a todos/Tener todos los gastos pagados sin poder elegir dónde vivir
-Saber qué dicen de ti al salir de una reunión/Descubrir quién ha fingido que le gustaba tu regalo/Conocer el sueldo de todos tus amigos/Saber quién te ha borrado de sus contactos/Leer la primera impresión que causaste en cada persona|Que todos sepan cuándo finges interés/Que tu pareja pueda ver tus sueños/Que tus amigos conozcan tus gastos del mes/Que se publique cada excusa que das para llegar tarde
-`)
-
 
 return cards.filter(c=>ids.includes(c.id))
 }

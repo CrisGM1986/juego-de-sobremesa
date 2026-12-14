@@ -4,7 +4,7 @@ const localStorage={getItem(){return this.value},setItem(k,v){this.value=v}}
 let alerts=0
 const alert=()=>alerts++,confirm=()=>true
 function form(names){return {preventDefault(){},target:{querySelectorAll:()=>names.map(value=>({value}))}}}
-eval(['summit.js','pointing.js','logic.js','app.js'].map(x=>fs.readFileSync(x,'utf8')).join('\n')+`
+eval(['cards.js','summit.js','pointing.js','logic.js','app.js'].map(x=>fs.readFileSync(x,'utf8')).join('\n')+`
 assert(view.innerHTML.includes('Lógica por turnos'))
 assert.equal(new Set(logicBank.flat().map(q=>q[0])).size,100)
 assert(logicBank.every(deck=>deck.length===20&&deck.every(q=>q.length===5&&new Set(q.slice(1,4)).size===3)))
@@ -43,7 +43,7 @@ for(let n=2;n<=8;n++){
  }
 }
 `)
-eval(['summit.js','pointing.js','logic.js','app.js'].map(x=>fs.readFileSync(x,'utf8')).join('\n')+`
+eval(['cards.js','summit.js','pointing.js','logic.js','app.js'].map(x=>fs.readFileSync(x,'utf8')).join('\n')+`
 assert.equal(new Set(notaryBank.flat().map(q=>q[0])).size,80)
 assert(notaryBank.every(deck=>deck.length===16&&deck.every(q=>q.length===5&&q.every(Boolean)&&new Set(q.slice(1,4)).size===3)))
 const notaryForm=form(Array.from({length:8},(_,i)=>'Jugadora '+i))
